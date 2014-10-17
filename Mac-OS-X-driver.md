@@ -1,4 +1,4 @@
-The MacOSX driver is `/System/Library/Extensions/AppleCameraInterface.kext`. Metadata:
+The Mac OS X driver can be found at `/System/Library/Extensions/AppleCameraInterface.kext`. Metadata:
 
     CFBundleIdentifier: com.apple.driver.AppleCameraInterface
     CFBundleVersion: 1.0.0
