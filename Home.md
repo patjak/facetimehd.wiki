@@ -61,5 +61,8 @@ So far, only the ISP seems to be loading a firmware. Hopefully this is already a
 Why not leave them a courteous request to provide information with a link to this repo:
 [http://www.broadcom.com/contact/feedback.php](http://www.broadcom.com/contact/feedback.php)
 
-* You can also make a donation on bountysource which gets passed on when the driver becomes functional. enough.  Note that this was started independently by part of the crowd here to help encourage and thank the developer(s) and never asked for by them.
+* You can also make a donation on bountysource which gets passed on when the driver becomes sufficiently functional.
+
+Note that this was started independently by members of the crowd here to help encourage and thank the developer(s) and never asked for by the developer(s).
+
 [https://www.bountysource.com/teams/bcwc_pcie](https://www.bountysource.com/teams/bcwc_pcie)
