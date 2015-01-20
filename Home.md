@@ -65,4 +65,4 @@ Why not leave them a courteous request to provide information with a link to thi
 
 Note that this was started independently by members of the crowd here to help encourage and thank the developer(s) and never asked for by the developer(s).
 
-[https://www.bountysource.com/teams/bcwc_pcie](https://www.bountysource.com/teams/bcwc_pcie)
+[https://www.bountysource.com/issues/7700750-basic-functionality](https://www.bountysource.com/issues/7700750-basic-functionality)
