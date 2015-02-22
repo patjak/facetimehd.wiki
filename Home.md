@@ -63,4 +63,7 @@ Why not leave them a courteous request to provide information with a link to thi
 
 Note that this was started independently by members of the crowd here to help encourage and thank the developer(s) and never asked for by the developer(s).
 
+An outline of getting the web cam working in an OS X VM using QEMU.
+[http://chrisrjones.com/articles/How-to-get-the-broadcom-pci-1570-web-cam-working-in-Linux-using-qemu-with-OS-X-VM](http://chrisrjones.com/articles/How-to-get-the-broadcom-pci-1570-web-cam-working-in-Linux-using-qemu-with-OS-X-VM)
+
 [https://www.bountysource.com/issues/7700750-basic-functionality](https://www.bountysource.com/issues/7700750-basic-functionality)
