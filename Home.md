@@ -59,7 +59,7 @@ The firmware for the ISP is included in the OSX .kext file and can be extracted 
 Why not leave them a courteous request to provide information with a link to this repo:
 [http://www.broadcom.com/contact/feedback.php](http://www.broadcom.com/contact/feedback.php)
 
-* You can also make a donation on bountysource which gets passed on when the driver becomes sufficiently functional.
+* You can also add to the bounty on Bountysource which gets passed on when the driver becomes sufficiently functional.
 
 Note that this was started independently by members of the crowd here to help encourage and thank the developer(s) and never asked for by the developer(s).
 
