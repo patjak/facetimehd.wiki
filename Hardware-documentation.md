@@ -3,6 +3,7 @@
 
 # Broadcom platform
 * [[PCIe interface]]
+* [[S2 PLLs]]
 * [[DDR memory controller]]
 * [[Power management]]
 
