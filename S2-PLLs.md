@@ -1,0 +1,44 @@
+# Registers
+These registers control the speed of the DDR memory on the S2 SoC. They are located on PCI Bar 0. The default speed for the MacBook Air 6,2 is 450MHz.
+
+### 0:0x04
+PLL reference clock. Can be set to 24 or 25 MHz.
+* Written with values: none
+* Bit 3: 0 = 24MHz, 1 = 25MHz
+
+### 0:0x14
+TODO
+
+### 0:0x20
+PLL settings for 24MHz refclock
+* Written to values: 0x03200000 (for all clock speeds)
+
+### 0:0x24
+PLL settings for both 24MHz and 25MHz
+* Written to values:
+ * 200MHz @ 24MHz: 0x14280c06
+ * 200MHz @ 25MHz: 0x19281008
+ * 300MHz @ 24MHz: 0x14280804
+ * 300MHz @ 25MHz: 0x19280c06
+ * 400MHz @ 24MHz: 0x14280603
+ * 400MHz @ 25MHz: 0x19280804
+ * 450MHz @ 24MHz: 0x14280904
+ * 450MHz @ 25MHz: 0x19280904
+
+### 0:0x2c
+Used during PLL reset
+* Written to values: 0x0, 0x40
+
+### 0:0x9c
+TODO
+
+### 0:0x100
+TODO
+
+### 0:0x510
+PLL settings for 25MHz
+* Written to values:
+ * 200MHz: 0x00400078
+ * 300MHz: 0x00480078
+ * 400MHz: 0x00400078
+ * 450MHz: 0x0048007d
