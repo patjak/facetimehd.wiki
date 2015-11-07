@@ -15,3 +15,6 @@ Looking at the strings in the kext bundle, there are references to DDR memory, l
 * [Resolving kernel symbols](http://ho.ax/posts/2012/02/resolving-kernel-symbols/)
 * [A Kernel Extension ... by hand](http://unixjunkie.blogspot.nl/2006/12/kernel-extension-by-hand.html)
 * [KEXT Debugging on Mac](http://praveenmatanam.wordpress.com/2008/05/22/kext-debugging-on-mac/)
+
+## Enabling debug output on the AppleCamera driver
+nvram boot-args="camLogging=0xffffffff"
