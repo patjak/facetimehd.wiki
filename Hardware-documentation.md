@@ -14,6 +14,7 @@
 * [[IOMMU]]
 * [[Doorbells]]
 * [[Lens shading correction]]
+* [[Ringbuffer Channels]]
 
 # Sensor
 * [[Enable / Disable]]
