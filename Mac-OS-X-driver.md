@@ -18,4 +18,5 @@ Looking at the strings in the kext bundle, there are references to DDR memory, l
 
 ## Enabling debug output on the AppleCamera driver
 Enter the following command as superuser and reboot the system:
+
     nvram boot-args="camLogging=0xffffffff"
