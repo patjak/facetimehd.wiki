@@ -1,0 +1,1 @@
+Starts at S2 IO offset 0x9000. Seems to have 4095 consecutive registers, where each register maps a 4K page.
