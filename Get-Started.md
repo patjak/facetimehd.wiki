@@ -34,7 +34,16 @@ Test you have all dependancies ready before the compile: `make -n`
 
 Compile the driver: `make`
 
-(more to come)
+Install the driver in the proper location: `make install`
+
+Load the dependant modules:
+`modprobe v4l2-common`
+`modprobe videobuf2-dma-sg`
+`modprobe videobuf2-core `
+
+Load the FacetimeHD driver: `modprobe facetimehd`
+
+Everything should load fine. But so far I see no /dev/video0, so I am missing something :-)
 
 ## Get Started on Debian
 Will be coming...
