@@ -30,8 +30,9 @@ Install development required packages (and accept all dependancies):
 
 `dnf install kernel-devel gcc`
 
-Test you have all dependancies ready before the compile: make -n
-Compile the driver: make
+Test you have all dependancies ready before the compile: `make -n`
+
+Compile the driver: `make`
 
 (more to come)
 
