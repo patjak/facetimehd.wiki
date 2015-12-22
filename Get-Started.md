@@ -26,3 +26,6 @@ You should get everything working (including keyboard backlight, screen brightne
 
 Now download the driver. 
 (more to come)
+
+## Get Started on Debian
+Will be coming...
