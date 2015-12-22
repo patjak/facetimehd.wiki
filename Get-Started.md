@@ -53,7 +53,7 @@ Everything should load fine. Check with command dmesg, the main driver should ha
 
 Time for testing: get mplayer (requires the [RPMfusion repositories] (http://rpmfusion.org/Configuration))
 
-Launch mplayer: `mplayer tv://`
+Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
 
 
 ## Get Started on Debian
