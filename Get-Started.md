@@ -39,12 +39,13 @@ Compile the driver: `make`
 Install the driver in the proper location: `make install`
 
 Driver FaceTime.ko is copied under /lib/modules/<running-kernel-version-number>/extra
+You have to create subfolder `/lib/firmware/facetimehd` and copy the `firmware.bin` into it.
 
 Load the dependant modules:
 
-`modprobe v4l2-common`
-`modprobe videobuf2-dma-sg`
-`modprobe videobuf2-core`
+`    modprobe v4l2-common`
+    `modprobe videobuf2-dma-sg`
+    `modprobe videobuf2-core`
 
 Load the FacetimeHD module: `modprobe facetimehd`
 
