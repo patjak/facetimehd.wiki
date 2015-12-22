@@ -6,15 +6,17 @@ General knowledge of WebCam support in linux: http://www.tldp.org/HOWTO/Webcam-H
 You want to dump the FaceTime drivers while still under OS X. Commands below works on OS X 10.11.2:
 * Download the driver (zip version) and extract it
 * Under bcwc_pcie-master/firmware edit the "extract_from_ox.sh" script
-* Line 2, replace IN=AppleCameraInterface with IN=/System/Library/Extensions/AppleCameraInterface.kext/Contents/MacOS/AppleCameraInterface
+* Line 2, replace `IN=AppleCameraInterface` with `IN=/System/Library/Extensions/AppleCameraInterface.kext/Contents/MacOS/AppleCameraInterface`
 * md5sum is missing from a vanilla OS X 10.11 installation, replace "md5sum" by "md5 -r" (lines 7 & 24)
-* Line 5, replace the hash value so it states: OSX_HASH=ccea5db116954513252db1ccb639ce95
-* Save and execute the script: ./extract_from_ox.sh
+* Line 5, replace the hash value so it states: `OSX_HASH=ccea5db116954513252db1ccb639ce95`
+* Save and execute the script: `./extract_from_ox.sh`
 * Result should be like:
 
-`    $ ./extract_from_osx.sh`
-    `Found matching hash (ccea5db116954513252db1ccb639ce95)`
-    `Firmware successfully extracted (4e1d11e205e5c55d128efa0029b268fe)`
+```
+    $ ./extract_from_osx.sh
+    Found matching hash (ccea5db116954513252db1ccb639ce95)
+    Firmware successfully extracted (4e1d11e205e5c55d128efa0029b268fe)
+```
 
 * There should be a firmware.bin file created in the current directory.
 
@@ -43,11 +45,13 @@ You have to create subfolder `/lib/firmware/facetimehd` and copy the `firmware.b
 
 Load the dependant modules:
 
-`    modprobe v4l2-common`
-    `modprobe videobuf2-dma-sg`
-    `modprobe videobuf2-core`
+    modprobe v4l2-common
+    modprobe videobuf2-dma-sg
+    modprobe videobuf2-core
 
-Load the FacetimeHD module: `modprobe facetimehd`
+Load the FacetimeHD module: 
+
+    modprobe facetimehd
 
 Everything should load fine. Check with command dmesg, the main driver should have loaded and ignore the error about the missing .dat file in the firmware directory (these are the calibration files, we do not have then yet).
 
