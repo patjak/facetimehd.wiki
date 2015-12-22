@@ -37,6 +37,7 @@ Compile the driver: `make`
 Install the driver in the proper location: `make install`
 
 Load the dependant modules:
+
 `modprobe v4l2-common`
 `modprobe videobuf2-dma-sg`
 `modprobe videobuf2-core `
