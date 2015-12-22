@@ -22,9 +22,13 @@ Install Fedora.
 
 Once installed, update it: sudo dnf update 
 
-You should get everything working (including keyboard backlight, screen brightness, sound) but the FaceTime camera and the WiFi card. Adding the Wifi drivers is outside of this document, and is [well documented - see steps 5 & 6] (http://mattoncloud.org/2014/02/05/fedora-20-on-a-macbook-air/). 
+Everything should be working (including keyboard backlight, screen brightness, sound) but the FaceTime camera and the WiFi card. Adding the Wifi drivers is outside of this document, and is [well documented (see steps 5 & 6)] (http://mattoncloud.org/2014/02/05/fedora-20-on-a-macbook-air/). 
 
-Now download the driver. 
+Download and extract the bcwc_pcie driver. Copy the firmware.bin file to the firmware subfolder.
+Install development required packages (and accept all dependancies): dnf install kernel-devel gcc
+Test you have all dependancies ready before the compile: make -n
+Compile the driver: make
+
 (more to come)
 
 ## Get Started on Debian
