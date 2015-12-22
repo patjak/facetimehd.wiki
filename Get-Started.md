@@ -28,7 +28,7 @@ Download and extract the bcwc_pcie driver. Copy the firmware.bin file to the fir
 
 Install development required packages (and accept all dependancies):
 
-    `dnf install kernel-devel gcc`
+`dnf install kernel-devel gcc`
 
 Test you have all dependancies ready before the compile: make -n
 Compile the driver: make
