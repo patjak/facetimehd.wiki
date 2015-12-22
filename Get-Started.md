@@ -10,9 +10,9 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 * Save and execute the script: ./extract_from_ox.sh
 * Result should be like:
 
-    $ ./extract_from_osx.sh
-    Found matching hash (ccea5db116954513252db1ccb639ce95)
-    Firmware successfully extracted (4e1d11e205e5c55d128efa0029b268fe)
+`    $ ./extract_from_osx.sh`
+    `Found matching hash (ccea5db116954513252db1ccb639ce95)`
+    `Firmware successfully extracted (4e1d11e205e5c55d128efa0029b268fe)`
 
 * There should be a firmware.bin file created in the current directory.
 
@@ -20,12 +20,13 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 As of 2015.12, Fedora 23 is current. It will not recognize the internal WiFi card (Broadcom) so you need either the Thunderbolt Ethernet adapter, or any USB Ethernet Adapter known to work on Fedora.
 Install Fedora. 
 
-Once installed, update it: sudo dnf update 
+Once installed, update it: `sudo dnf update` 
 
 Everything should be working (including keyboard backlight, screen brightness, sound) but the FaceTime camera and the WiFi card. Adding the Wifi drivers is outside of this document, and is [well documented (see steps 5 & 6)] (http://mattoncloud.org/2014/02/05/fedora-20-on-a-macbook-air/). 
 
 Download and extract the bcwc_pcie driver. Copy the firmware.bin file to the firmware subfolder.
-Install development required packages (and accept all dependancies): dnf install kernel-devel gcc
+
+Install development required packages (and accept all dependancies): `dnf install kernel-devel gcc`
 Test you have all dependancies ready before the compile: make -n
 Compile the driver: make
 
