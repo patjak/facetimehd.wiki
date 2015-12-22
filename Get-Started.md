@@ -1,6 +1,8 @@
 # Get Started
 You can contribute and test this module without touching your Mac's Hard Disk. You just need an USB 3.0 key to install Linux on, on top of your Linux installation Media. Best of both worlds, try Linux until you're ready to commit your internal drive. Please check [linux.com article] (https://www.linux.com/learn/tutorials/718439-how-to-run-fedora-linux-on-the-macbook-air-without-touching-the-ssd)
 
+General knowledge of WebCam support in linux: http://www.tldp.org/HOWTO/Webcam-HOWTO/hardware.html
+
 You want to dump the FaceTime drivers while still under OS X. Commands below works on OS X 10.11.2:
 * Download the driver (zip version) and extract it
 * Under bcwc_pcie-master/firmware edit the "extract_from_ox.sh" script
