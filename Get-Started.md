@@ -38,7 +38,7 @@ Compile the driver: `make`
 
 Install the driver in the proper location: `make install`
 
-Driver FaceTime.ko is copied under /lib/modules/<running-kernel-version-number>/extra
+Driver `facetime.ko` is copied under `/lib/modules/<running-kernel-version-number>/extra`
 You have to create subfolder `/lib/firmware/facetimehd` and copy the `firmware.bin` into it.
 
 Load the dependant modules:
@@ -49,7 +49,11 @@ Load the dependant modules:
 
 Load the FacetimeHD module: `modprobe facetimehd`
 
-Everything should load fine. But so far I see no /dev/video0, so I am missing something :-)
+Everything should load fine. Check with command dmesg, the main driver should have loaded and ignore the error about the missing .dat file in the firmware directory (these are the calibration files, we do not have then yet).
+
+Time for testing: get mplayer (requires the [RPMfusion repositories] (http://rpmfusion.org/Configuration))
+Launch mplayer: `mplayer tv://`
+
 
 ## Get Started on Debian
 Will be coming...
