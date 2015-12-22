@@ -27,6 +27,7 @@ Everything should be working (including keyboard backlight, screen brightness, s
 Download and extract the bcwc_pcie driver. Copy the firmware.bin file to the firmware subfolder.
 
 Install development required packages (and accept all dependancies):
+
     `dnf install kernel-devel gcc`
 
 Test you have all dependancies ready before the compile: make -n
