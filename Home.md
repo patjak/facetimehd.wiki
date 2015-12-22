@@ -35,6 +35,7 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 * Line 5, replace the hash value so it states: OSX_HASH=ccea5db116954513252db1ccb639ce95
 * Execute the script: ./extract_from_ox.sh
 * Result should be like:
+
     $ ./extract_from_osx.sh    
     Found matching hash (ccea5db116954513252db1ccb639ce95)    
     Firmware successfully extracted (4e1d11e205e5c55d128efa0029b268fe)     
