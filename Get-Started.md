@@ -36,13 +36,15 @@ Compile the driver: `make`
 
 Install the driver in the proper location: `make install`
 
+Driver FaceTime.ko is copied under /lib/modules/<running-kernel-version-number>/extra
+
 Load the dependant modules:
 
 `modprobe v4l2-common`
 `modprobe videobuf2-dma-sg`
 `modprobe videobuf2-core`
 
-Load the FacetimeHD driver: `modprobe facetimehd`
+Load the FacetimeHD module: `modprobe facetimehd`
 
 Everything should load fine. But so far I see no /dev/video0, so I am missing something :-)
 
