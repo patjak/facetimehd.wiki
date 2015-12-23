@@ -89,9 +89,9 @@ There is [AUR package available](https://github.com/mauritiusdadd/AUR/tree/maste
 
 Simply use the `bcwc_pcie` ebuild from https://github.com/toaster/gentoo-overlay.git.
 
-### Adding the overlay using `layman`
-
 The following steps have to be performed as `root`.
+
+### Adding the overlay using `layman`
 
 First create a local overlay list:
 ```
