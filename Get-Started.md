@@ -77,3 +77,44 @@ There is [AUR package available](https://github.com/mauritiusdadd/AUR/tree/maste
 - Move extracted `firmware.bin` to a place where module can find it: `sudo mkdir /usr/lib/firmware/fatetimehd && sudo cp firmware.bin /usr/lib/firmware/fatetimehd`
 - Load kernel module: `sudo modprobe facetimehd`
 - Try it with the application of choice. Mplayer for example: `sudo pacman -S mplayer && mplayer tv://`
+
+
+## Get Started on Gentoo
+
+Simply use the `bcwc_pcie` ebuild from https://github.com/toaster/gentoo-overlay.git.
+
+### Adding the overlay using `layman`
+
+The following steps have to be performed as `root`.
+
+First create a local overlay list:
+```
+echo '<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE repositories SYSTEM "/dtd/repositories.dtd">
+<repositories xmlns="" version="1.0">
+  <repo quality="experimental" status="unofficial">
+    <name>toaster</name>
+    <description>toasters own ebuilds</description>
+    <homepage>https://github.com/toaster/gentoo-overlay</homepage>
+    <owner type="project">
+       <email>tilo@pruetz.net</email>
+       <name>Tilo Prütz</name>
+    </owner>
+    <source type="git">https://github.com/toaster/gentoo-overlay.git</source>
+    <feed>https://github.com/feeds/toaster/commits/gentoo-overlay/master</feed>
+  </repo>
+</repositories>' > /etc/layman/overlays/toaster.xml
+```
+
+Then make it known to layman and add it to your local overlays:
+```
+layman -L
+layman -a toaster
+```
+
+Finally install the driver:
+```
+emerge -av media-video/bcwc_pcie
+```
+
+Note that you have to set the `~amd64` keyword for the package. How this is done in detail depends on how you manage your keywords.
