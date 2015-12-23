@@ -3,6 +3,8 @@ You can contribute and test this module without touching your Mac's Hard Disk. Y
 
 General knowledge of WebCam support in linux: http://www.tldp.org/HOWTO/Webcam-HOWTO/hardware.html
 
+## Firmware extraction
+
 You want to dump the FaceTime drivers while still under OS X. Commands below works on OS X 10.11.2:
 * Download the driver (zip version) and extract it
 * Under bcwc_pcie-master/firmware edit the "extract_from_ox.sh" script
@@ -19,6 +21,8 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 ```
 
 * There should be a firmware.bin file created in the current directory.
+
+## Installation
 
 Now continue with one of
 * [Fedora](#get-started-on-fedora)
@@ -127,3 +131,7 @@ emerge -av media-video/bcwc_pcie
 ```
 
 Finally copy the extracted firmware to its destination (the ebuild will tell you where).
+
+# Additional Notes
+
+In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module. Do this with `modprobe -r bdc_pci`.
