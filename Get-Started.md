@@ -85,7 +85,6 @@ There is [AUR package available](https://github.com/mauritiusdadd/AUR/tree/maste
 - Install kernel module: `sudo make install`
 - Run depmod for kernel to be able to find and load it: `sudo depmod`
 - Move extracted `firmware.bin` to a place where module can find it: `sudo mkdir /usr/lib/firmware/fatetimehd && sudo cp firmware.bin /usr/lib/firmware/fatetimehd`
-- If needed remove the kernel module: `sudo modprobe -r bdc_pci`
 - Load kernel module: `sudo modprobe facetimehd`
 - Try it with the application of choice. Mplayer for example: `sudo pacman -S mplayer && mplayer tv://`
 
