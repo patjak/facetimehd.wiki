@@ -20,6 +20,12 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 
 * There should be a firmware.bin file created in the current directory.
 
+Now continue with one of
+* [Fedora](#get-started-on-fedora)
+* [Debian](#get-started-on-debian)
+* [Arch](#get-started-on-arch)
+* [Gentoo](#get-started-on-gentoo)
+
 ## Get Started on Fedora
 As of 2015.12, Fedora 23 is current. It will not recognize the internal WiFi card (Broadcom) so you need either the Thunderbolt Ethernet adapter, or any USB Ethernet Adapter known to work on Fedora.
 Install Fedora. 
