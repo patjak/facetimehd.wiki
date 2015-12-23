@@ -83,7 +83,7 @@ Will be coming...
 
 ## Get started on Arch
 
-There is [AUR package](https://aur.archlinux.org/packages/bcwc-pcie-git/) available.
+There is [AUR package](https://aur.archlinux.org/packages/bcwc-pcie-git/) available, and [another one](https://aur.archlinux.org/packages/bcwc-pcie-firmware/) for the firmware itself (the separation will make upgrades less painful, and don't force you to keep `firmware.bin` around forever).
 
 There is also [another package](https://github.com/mauritiusdadd/AUR/tree/master/bcwc-pcie) that will perform extraction for you (if you have access to a machine running OS X), but it depends on kernel >= 4.3, which is in testing at the moment of writing. Steps below are working with kernel 4.2.5-1, which in core at the time of writing. 
 
