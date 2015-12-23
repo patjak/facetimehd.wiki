@@ -93,7 +93,7 @@ very similar to arch instructions, which I copied and altered a bit ;)
 - Build kernel module: `$ make`
 - Generate dkpg and install the kernel module, this is easy to uninstall later: `# checkinstall`
 - Run depmod for kernel to be able to find and load it: `# depmod`
-- Move extracted `firmware.bin` to a place where module can find it: `# cp firmware.bin /usr/lib/firmware/fatetimehd/firmware.bin`
+- Move extracted `firmware.bin` to a place where module can find it: `# cp firmware.bin /usr/lib/firmware/facetimehd/firmware.bin`
 - Load kernel module: `# modprobe facetimehd`
 - try it out...
 
@@ -112,7 +112,7 @@ There is also [another package](https://github.com/mauritiusdadd/AUR/tree/master
 - Build kernel module: `make`
 - Install kernel module: `sudo make install`
 - Run depmod for kernel to be able to find and load it: `sudo depmod`
-- Move extracted `firmware.bin` to a place where module can find it: `sudo install -Dm 644 firmware.bin /usr/lib/firmware/fatetimehd/firmware.bin`
+- Move extracted `firmware.bin` to a place where module can find it: `sudo install -Dm 644 firmware.bin /usr/lib/firmware/facetimehd/firmware.bin`
 - Load kernel module: `sudo modprobe facetimehd`
 - Try it with the application of choice. Mplayer for example: `sudo pacman -S mplayer && mplayer tv://`
 
