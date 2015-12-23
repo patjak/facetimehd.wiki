@@ -3,6 +3,13 @@ You can contribute and test this module without touching your Mac's Hard Disk. Y
 
 General knowledge of WebCam support in linux: http://www.tldp.org/HOWTO/Webcam-HOWTO/hardware.html
 
+Getting the driver working is two steps:
+
+ * [Firmware extraction](#firmware-extraction): Extracting the firmware from OS X (the bootcamp one is unsupported at the moment).
+ * [Installation](#installation): Installing the driver itself.
+
+See [Additional Notes](#additional-notes) below in case you come across any issues.
+
 ## Firmware extraction
 
 You want to dump the FaceTime drivers while still under OS X. Commands below works on OS X 10.11.2:
@@ -25,6 +32,7 @@ You want to dump the FaceTime drivers while still under OS X. Commands below wor
 ## Installation
 
 Now continue with one of
+
 * [Fedora](#get-started-on-fedora)
 * [Debian](#get-started-on-debian)
 * [Arch](#get-started-on-arch)
