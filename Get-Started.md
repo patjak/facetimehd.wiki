@@ -118,9 +118,12 @@ layman -L
 layman -a toaster
 ```
 
-Finally install the driver:
+### Install the driver
+
+Note that you have to set the `~amd64` keyword for the package. How this is done in detail depends on how you manage your keywords.
+
 ```
 emerge -av media-video/bcwc_pcie
 ```
 
-Note that you have to set the `~amd64` keyword for the package. How this is done in detail depends on how you manage your keywords.
+Finally copy the extracted firmware to its destination (the ebuild will tell you where).
