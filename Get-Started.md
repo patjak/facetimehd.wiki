@@ -93,7 +93,7 @@ Work in progress... not quite working yet...
 - Build the kernel module: `$ make`
 - Generate dkpg and install the kernel module, this is easy to uninstall later: `# checkinstall`
 - Run depmod for kernel to be able to find and load it: `# depmod`
-- Move extracted `firmware.bin` to a place where module can find it: `# cp firmware.bin /usr/lib/firmware/facetimehd/firmware.bin`
+- Move extracted `firmware.bin` to a place where module can find it: `# cp firmware.bin /lib/firmware/facetimehd/firmware.bin`
 - Load kernel module: `# modprobe facetimehd`
 - try it out...
 
