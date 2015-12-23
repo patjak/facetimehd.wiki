@@ -79,18 +79,18 @@ Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
 
 
 ## Get Started on Debian
-Will be coming...
-Work in progress...
-very similar to arch instructions, which I copied and altered a bit ;) 
+Work in progress... not quite working yet...
+
+(very similar to arch instructions, which I copied and altered a bit ;) because I am lazy / efficient)
 
 `#` indicates as root
 `$` indicates as normal user
 
-- Extract firmware file as described in [Firmware extraction](#firmware-extraction).
+- Extract the firmware file as described in [Firmware extraction](#firmware-extraction).
 - Install dependencies: `# apt-get install linux-headers git kmod checkinstall`
-- Clone driver's code: `$ git clone https://github.com/patjak/bcwc_pcie.git`
+- Clone the driver's code: `$ git clone https://github.com/patjak/bcwc_pcie.git`
 - Step into cloned dir: `$ cd bcwc_pcie`
-- Build kernel module: `$ make`
+- Build the kernel module: `$ make`
 - Generate dkpg and install the kernel module, this is easy to uninstall later: `# checkinstall`
 - Run depmod for kernel to be able to find and load it: `# depmod`
 - Move extracted `firmware.bin` to a place where module can find it: `# cp firmware.bin /usr/lib/firmware/facetimehd/firmware.bin`
