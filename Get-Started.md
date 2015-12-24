@@ -81,21 +81,21 @@ Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
 ## Get Started on Debian
 (very similar to arch instructions, which I copied and altered a bit ;) because I am lazy / efficient)
 
-`#` indicates as root, you can use sudo if you prefer.
+`#` indicates as root, you can use sudo if you prefer.  
 `$` indicates as normal user
 
 - Extract the firmware file as described in [Firmware extraction](#firmware-extraction).
-- Move extracted `firmware.bin` to a place where module can find it: `# mkdir /lib/firmware/facetimehd` then `# cp firmware.bin /lib/firmware/facetimehd/firmware.bin`
+- Move the extracted `firmware.bin` to the right place: `# mkdir /lib/firmware/facetimehd` then `# cp firmware.bin /lib/firmware/facetimehd/firmware.bin`
 - Install the dependencies : `# apt-get install linux-headers git kmod checkinstall`  
 linux-headers may be slightly different e.g. linux-headers-4.3.0-1-amd64, you can check which kernel version you are running with `uname -a`
 - Clone the driver's code: `$ git clone https://github.com/patjak/bcwc_pcie.git`
-- Change in to that dir: `$ cd bcwc_pcie`
+- Change into that dir: `$ cd bcwc_pcie`
 - Build the kernel module: `$ make`
 - Generate dkpg and install the kernel module, this is easy to uninstall later: `# checkinstall`  
-Alternatively if you are really lazy just `# install`
+Alternatively if you are really lazy just: `# install`
 - Run depmod for the kernel to be able to find and load it: `# depmod`
 - Load kernel module: `# modprobe facetimehd`
-- try it out... `$ mplayer tv://`
+- try it out: `$ mplayer tv://`
 
 
 
