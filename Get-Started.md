@@ -103,7 +103,7 @@ Alternatively if you are really lazy just: `# install`
 
 There is [AUR package](https://aur.archlinux.org/packages/bcwc-pcie-git/) available, and [another one](https://aur.archlinux.org/packages/bcwc-pcie-firmware/) for the firmware itself (the separation will make upgrades less painful, and don't force you to keep `firmware.bin` around forever).
 
-There is also [another package](https://github.com/mauritiusdadd/AUR/tree/master/bcwc_pcie-firmware-osx) that will perform extraction for you (if you have access to a machine running OS X) and [another one] (https://github.com/mauritiusdadd/AUR/tree/master/bcwc_pcie-firmware-bc) that will download and install the firmware from the BootCamp windows driver.
+There is also [another package](https://github.com/mauritiusdadd/AUR/tree/master/bcwc_pcie-firmware-osx) that will perform extraction for you (if you have access to a machine running OS X) and [another one] (https://github.com/mauritiusdadd/AUR/tree/master/bcwc_pcie-firmware-bc) that will download and install the firmware from the BootCamp windows driver (which however is versio 1.38 and is not currently working well with bcwc_pcie).
 
 If you want to install the kernel module manually, instead, you should:
 
