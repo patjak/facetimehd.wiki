@@ -2,7 +2,7 @@
 The goal of this project is to write a Linux driver for the Broadcom 1570 PCIe webcam.
 
 ## Current Status
-The driver is now able to stream video. It can be accessed through the V4L2 API. It is still experimental so you mileage may vary.
+The driver is now able to stream video. It can be accessed through the V4L2 API. It is still experimental so your mileage may vary.
 
 Since this driver depends on vb2_dma_sg_init_ctx, it requires Linux kernel 3.19 or later.  
 According to Apple the following models contain a Facetime HD camera and should be compatible with this driver:
