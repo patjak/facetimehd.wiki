@@ -165,11 +165,12 @@ Finally copy the extracted firmware to its destination (the ebuild will tell you
 
 
 ## Get Started on openSUSE
+
 - You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19 (not tested)
 - Extract firmware file as described in [Firmware extraction](#firmware-extraction)
 - Become root `su -`
 - Move the extracted firmware file to the right place: `mkdir /lib/firmware/facetimehd; cp firmware.bin /lib/firmware/facetimehd/`
-- Install packages kernel-devel and git: `zypper in kernel-devel git`
+- Install packages kernel-devel and git: `zypper install kernel-devel git`
 - Clone the driver's code: `git clone https://github.com/patjak/bcwc_pcie.git`
 - Change into directory: `cd bcwc_pcie`
 - Build the kernel module: `make`
@@ -183,7 +184,7 @@ videobuf2_dma_sg       20480  1 facetimehd
 videobuf2_core         57344  1 facetimehd
 videodev              176128  3 v4l2_common,facetimehd,videobuf2_core
 ```
-- In order to test the camera install mplayer from Packman repo. If not yet done add Packman repo.
+- In order to test the camera install mplayer from Packman repo. If not yet done add Packman repo first
 ```
 zypper addrepo -f http://packman.inode.at/suse/openSUSE_Leap_42.1/ packman
 zypper install mplayer
