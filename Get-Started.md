@@ -196,6 +196,8 @@ zypper install mplayer
 
 # Additional Notes
 
-In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module. Do this with `modprobe -r bdc_pci`.
+## /dev/video not created
+
+In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module, or `/dev/video` won't be created. Do this with `modprobe -r bdc_pci`.
 
 
