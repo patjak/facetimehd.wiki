@@ -165,10 +165,11 @@ Finally copy the extracted firmware to its destination (the ebuild will tell you
 
 
 ## Get Started on openSUSE
-- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19
-- Extract firmware file as described in [Firmware extraction](#firmware-extraction).
+- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19 (not tested)
+- Extract firmware file as described in [Firmware extraction](#firmware-extraction)
 - Become root `su -`
 - Move the extracted firmware file to the right place: `mkdir /lib/firmware/facetimehd; cp firmware.bin /lib/firmware/facetimehd/`
+- Install packages kernel-devel and git: `zypper in kernel-devel git`
 - Clone the driver's code: `git clone https://github.com/patjak/bcwc_pcie.git`
 - Change into directory: `cd bcwc_pcie`
 - Build the kernel module: `make`
@@ -180,14 +181,16 @@ Finally copy the extracted firmware to its destination (the ebuild will tell you
 facetimehd            102400  0 
 videobuf2_dma_sg       20480  1 facetimehd
 videobuf2_core         57344  1 facetimehd
-videodev              176128  3 v4l2_common,facetimehd,videobuf2_core`
+videodev              176128  3 v4l2_common,facetimehd,videobuf2_core
 ```
-- Install mplayer from Packman repo, for example
+- In order to test the camera install mplayer from Packman repo. If not yet done add Packman repo.
 ```
 zypper addrepo -f http://packman.inode.at/suse/openSUSE_Leap_42.1/ packman
 zypper install mplayer
 ```
-- As user start mplayer: `mplayer tv://` to test the camera
+- As user start mplayer: `mplayer tv://`
+- By the way, the Packman repo provides a driver for the WiFi card (Broadcom). For the default kernel run
+`zypper install broadcom-wl-kmp-default`
 
 
 # Additional Notes
