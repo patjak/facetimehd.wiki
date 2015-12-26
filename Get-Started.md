@@ -163,17 +163,30 @@ emerge -av media-video/bcwc_pcie
 
 Finally copy the extracted firmware to its destination (the ebuild will tell you where).
 
+
 ## Get Started on openSUSE
-- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 or install a kernel >= 3.19
+- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19
 - Extract firmware file as described in [Firmware extraction](#firmware-extraction).
+- Become root `su -`
 - Move the extracted firmware file to the right place: `mkdir /lib/firmware/facetimehd; cp firmware.bin /lib/firmware/facetimehd/`
 - Clone the driver's code: `git clone https://github.com/patjak/bcwc_pcie.git`
-- Change into that dir: `cd bcwc_pcie`
+- Change into directory: `cd bcwc_pcie`
 - Build the kernel module: `make`
 - Install the kernel module: `make install`
-- Run `depmode -a`
+- Run `depmod`
 - Load the module: `modprobe facetimehd`
-- Check if all modules a loaded: `lsmod | grep facetimehd`
+- Check if all relevant modules a loaded: `lsmod | grep facetimehd`
+```
+facetimehd            102400  0 
+videobuf2_dma_sg       20480  1 facetimehd
+videobuf2_core         57344  1 facetimehd
+videodev              176128  3 v4l2_common,facetimehd,videobuf2_core`
+```
+- Install mplayer from Packman repo, for example
+```
+zypper addrepo -f http://packman.inode.at/suse/openSUSE_Leap_42.1/ packman
+zypper install mplayer
+```
 - As user start mplayer: `mplayer tv://` to test the camera
 
 
