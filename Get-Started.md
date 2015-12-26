@@ -37,6 +37,7 @@ Now continue with one of
 * [Debian](#get-started-on-debian)
 * [Arch](#get-started-on-arch)
 * [Gentoo](#get-started-on-gentoo)
+* [OpenSUSE](#get-started-on-opensuse)
 
 ## Get Started on Fedora
 As of 2015.12, Fedora 23 is current. It will not recognize the internal WiFi card (Broadcom) so you need either the Thunderbolt Ethernet adapter, or any USB Ethernet Adapter known to work on Fedora.
@@ -162,6 +163,22 @@ emerge -av media-video/bcwc_pcie
 
 Finally copy the extracted firmware to its destination (the ebuild will tell you where).
 
+## Get Started on openSUSE
+- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 or install a kernel >= 3.19
+- Extract firmware file as described in [Firmware extraction](#firmware-extraction).
+- Move the extracted firmware file to the right place: `mkdir /lib/firmware/facetimehd; cp firmware.bin /lib/firmware/facetimehd/`
+- Clone the driver's code: `git clone https://github.com/patjak/bcwc_pcie.git`
+- Change into that dir: `cd bcwc_pcie`
+- Build the kernel module: `make`
+- Install the kernel module: `make install`
+- Run `depmode -a`
+- Load the module: `modprobe facetimehd`
+- Check if all modules a loaded: `lsmod | grep facetimehd`
+- As user start mplayer: `mplayer tv://` to test the camera
+
+
 # Additional Notes
 
 In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module. Do this with `modprobe -r bdc_pci`.
+
+
