@@ -96,7 +96,7 @@ linux-headers may be slightly different e.g. linux-headers-4.3.0-1-amd64, you ca
 Alternatively if you are really lazy just: `# install`
 - Run depmod for the kernel to be able to find and load it: `# depmod`
 - Load kernel module: `# modprobe facetimehd`
-- try it out: `$ mplayer tv://`
+- try it out: `$ mpv tv://`
 
 
 
@@ -117,7 +117,7 @@ If you want to install the kernel module manually, instead, you should:
 - Run depmod for kernel to be able to find and load it: `sudo depmod`
 - Move extracted `firmware.bin` to a place where module can find it: `sudo install -Dm 644 firmware.bin /usr/lib/firmware/facetimehd/firmware.bin`
 - Load kernel module: `sudo modprobe facetimehd`
-- Try it with the application of choice. Mplayer for example: `sudo pacman -S mplayer && mplayer tv://`
+- Try it with the application of choice. mpv for example: `sudo pacman -S mpv && mpv tv://`
 
 
 ## Get Started on Gentoo
