@@ -5,7 +5,8 @@ General knowledge of WebCam support in linux: http://www.tldp.org/HOWTO/Webcam-H
 
 Getting the driver working is two steps:
 
- * [Firmware extraction](#firmware-extraction): Extracting the firmware from OS X (the bootcamp one is unsupported at the moment).
+ * [Firmware extraction](#firmware-extraction): Either extract the firmware from OS X (the bootcamp one is unsupported at the moment) or from OS X packages as described [here](/patjak/bcwc_pcie/issues/14).
+   Gentoo users using the [ebuild](#get-started-on-gentoo) skip this step.
  * [Installation](#installation): Installing the driver itself.
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
@@ -122,6 +123,7 @@ If you want to install the kernel module manually, instead, you should:
 
 ## Get Started on Gentoo
 
+On Gentoo it is no longer necessary to extract the firmware from a running OS X.
 Simply use the `bcwc_pcie` ebuild from https://github.com/toaster/gentoo-overlay.git.
 
 The following steps have to be performed as `root`.
@@ -155,13 +157,13 @@ layman -a toaster
 
 ### Install the driver
 
-Note that you have to set the `~amd64` keyword for the package. How this is done in detail depends on how you manage your keywords.
+Note that you have to set the `~amd64` keyword for the driver package and for `media-video/apple_facetimehd_firmware`. How this is done in detail depends on how you manage your keywords.
 
 ```
 emerge -av media-video/bcwc_pcie
 ```
 
-Finally copy the extracted firmware to its destination (the ebuild will tell you where).
+The firmware ebuild will download a partial OS X 10.11 upgrade and extract the firmware from it. It is not necessary to boot OS X and extract it manually.
 
 
 ## Get Started on openSUSE
