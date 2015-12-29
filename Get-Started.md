@@ -206,7 +206,10 @@ In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel m
 
 Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.
 
-Put this in terminal: `gksu gedit /lib/systemd/system-sleep/99facetimehd`
+Put this in terminal: 
+`sudo gedit /lib/systemd/system-sleep/99facetimehd`
+or if /lib/systemd/system-sleep does not exist:
+`sudo gedit /usr/lib/systemd/system-sleep/99facetimehd`
 
 Paste this in the empty file:
 ```
@@ -226,6 +229,9 @@ esac
 
 And save.
 
-Make it executable: `sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
+Make it executable: 
+`sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
+or
+`sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`
 
 
