@@ -211,6 +211,8 @@ In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel m
 
 Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.
 
+### For Ubuntu 15.04 and higher:
+
 Put this in terminal. Use `gedit` or your favorite text editor: 
 `sudo gedit /lib/systemd/system-sleep/99facetimehd`
 or if /lib/systemd/system-sleep does not exist:
@@ -238,6 +240,27 @@ Make it executable:
 `sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
 or
 `sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`
+
+### For Ubuntu 14.10 and lower / Mint 17:
+
+Paste this in terminal: `sudo gedit /etc/pm/sleep.d/99_facetimehd`
+
+And paste this in and save file:
+```
+#!/bin/sh
+case $1 in
+    resume|thaw)
+        logger -t pm 'Loading facetimehd kernel module'
+        /sbin/modprobe facetimehd
+        ;;
+    suspend|hibernate)
+        logger -t pm 'Removing facetimehd kernel module'
+        /sbin/rmmod facetimehd
+        exit 0
+        ;;
+esac
+```
+And make it executable: `sudo chmod a+x /etc/pm/sleep.d/99_facetimehd`
 
 ## If you cannot get mplayer to load after correctly creating /dev/vide0
 
