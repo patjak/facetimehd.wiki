@@ -194,6 +194,7 @@ zypper install mplayer
 - As user start mplayer: `mplayer tv://`
 - By the way, the Packman repo provides a driver for the WiFi card (Broadcom):
 `zypper install broadcom-wl`
+- In order to get it working after suspend see [below](#make-driver-load-correctly-after-suspend)
 
 
 # Additional Notes
