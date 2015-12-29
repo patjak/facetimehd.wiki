@@ -211,7 +211,7 @@ In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel m
 
 Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.
 
-### For Ubuntu 15.04 and higher:
+### For Ubuntu 15.04 and higher (Should work on some other distros too):
 
 Put this in terminal. Use `gedit` or your favorite text editor: 
 `sudo gedit /lib/systemd/system-sleep/99facetimehd`
@@ -241,7 +241,7 @@ Make it executable:
 or
 `sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`
 
-### For Ubuntu 14.10 and lower / Mint 17:
+### For Ubuntu 14.10 and lower / Mint 17 (Should work on some other distros too):
 
 Paste this in terminal: `sudo gedit /etc/pm/sleep.d/99_facetimehd`
 
