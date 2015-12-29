@@ -192,7 +192,7 @@ zypper addrepo -f http://packman.inode.at/suse/openSUSE_Leap_42.1/ packman
 zypper install mplayer
 ```
 - As user start mplayer: `mplayer tv://`
-- By the way, the Packman repo provides a driver for the WiFi card (Broadcom). For the default kernel run
+- By the way, the Packman repo provides a driver for the WiFi card (Broadcom):
 `zypper install broadcom-wl`
 
 
