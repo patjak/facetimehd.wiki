@@ -204,7 +204,7 @@ In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel m
 
 ## Make driver load correctly after suspend
 
-Putting the computer to suspend and trying to use the camera afterwards makes th ecomputer crash. Here is a fix for that.
+Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.
 
 Put this in terminal: `gksu gedit /lib/systemd/system-sleep/99facetimehd`
 
@@ -220,7 +220,6 @@ case $1/$2 in
     echo "Waking up from $2..."
     modprobe -r bdc_pci
     modprobe facetimehd
-    modprobe bdc_pci
     ;;
 esac
 ```
