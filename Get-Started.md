@@ -202,4 +202,31 @@ zypper install mplayer
 
 In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module, or `/dev/video` won't be created. Do this with `modprobe -r bdc_pci`.
 
+## Make driver load correctly after suspend
+
+Putting the computer to suspend and trying to use the camera afterwards makes th ecomputer crash. Here is a fix for that.
+
+Put this in terminal: `gksu gedit /lib/systemd/system-sleep/99facetimehd`
+
+Paste this in the empty file:
+```
+#!/bin/sh
+case $1/$2 in
+  pre/*)
+    echo "Going to $2..."
+    modprobe -r facetimehd
+    ;;
+  post/*)
+    echo "Waking up from $2..."
+    modprobe -r bdc_pci
+    modprobe facetimehd
+    modprobe bdc_pci
+    ;;
+esac
+```
+
+And save.
+
+Make it executable: `sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
+
 
