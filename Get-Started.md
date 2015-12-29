@@ -79,6 +79,7 @@ Time for testing: get mplayer (requires the [RPMfusion repositories] (http://rpm
 
 Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
 
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
 
 ## Get Started on Debian
 (very similar to arch instructions, which I copied and altered a bit ;) because I am lazy / efficient)
@@ -99,7 +100,7 @@ Alternatively if you are really lazy just: `# install`
 - Load kernel module: `# modprobe facetimehd`
 - try it out: `$ mpv tv://`
 
-
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
 
 ## Get started on Arch
 
@@ -120,6 +121,7 @@ If you want to install the kernel module manually, instead, you should:
 - Load kernel module: `sudo modprobe facetimehd`
 - Try it with the application of choice. mpv for example: `sudo pacman -S mpv && mpv tv://`
 
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
 
 ## Get Started on Gentoo
 
@@ -165,6 +167,7 @@ emerge -av media-video/bcwc_pcie
 
 The firmware ebuild will download a partial OS X 10.11 upgrade and extract the firmware from it. It is not necessary to boot OS X and extract it manually.
 
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
 
 ## Get Started on openSUSE
 
@@ -196,6 +199,7 @@ zypper install mplayer
 `zypper install broadcom-wl`
 - In order to get it working after suspend see [below](#make-driver-load-correctly-after-suspend)
 
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
 
 # Additional Notes
 
@@ -207,7 +211,7 @@ In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel m
 
 Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.
 
-Put this in terminal: 
+Put this in terminal. Use `gedit` or your favorite text editor: 
 `sudo gedit /lib/systemd/system-sleep/99facetimehd`
 or if /lib/systemd/system-sleep does not exist:
 `sudo gedit /usr/lib/systemd/system-sleep/99facetimehd`
@@ -234,5 +238,15 @@ Make it executable:
 `sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
 or
 `sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`
+
+## If you cannot get mplayer to load after correctly creating /dev/vide0
+
+Try: `mplayer -vo gl tv://`
+If that did not work try this: `mplayer -vo gl2 tv://`
+And if none of the two above worked try: `mplayer -vo gl3 tv://`
+
+## If you get a corrupted image in Cheese
+
+This is because some linux applications does not support high resolution cameras. To fix this go to Cheese settings and change the resolution to something lower. Then turn the computer OFF, and ON again. (Not reboot). This should fix the corrupted image.
 
 
