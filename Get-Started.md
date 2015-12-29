@@ -193,7 +193,7 @@ zypper install mplayer
 ```
 - As user start mplayer: `mplayer tv://`
 - By the way, the Packman repo provides a driver for the WiFi card (Broadcom). For the default kernel run
-`zypper install broadcom-wl-kmp-default`
+`zypper install broadcom-wl`
 
 
 # Additional Notes
