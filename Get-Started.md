@@ -79,7 +79,7 @@ Time for testing: get mplayer (requires the [RPMfusion repositories] (http://rpm
 
 Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get Started on Debian
 (very similar to arch instructions, which I copied and altered a bit ;) because I am lazy / efficient)
@@ -100,7 +100,7 @@ Alternatively if you are really lazy just: `# install`
 - Load kernel module: `# modprobe facetimehd`
 - try it out: `$ mpv tv://`
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get started on Arch
 
@@ -121,7 +121,7 @@ If you want to install the kernel module manually, instead, you should:
 - Load kernel module: `sudo modprobe facetimehd`
 - Try it with the application of choice. mpv for example: `sudo pacman -S mpv && mpv tv://`
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get Started on Gentoo
 
@@ -167,7 +167,7 @@ emerge -av media-video/bcwc_pcie
 
 The firmware ebuild will download a partial OS X 10.11 upgrade and extract the firmware from it. It is not necessary to boot OS X and extract it manually.
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get Started on openSUSE
 
@@ -199,7 +199,7 @@ zypper install mplayer
 `zypper install broadcom-wl`
 - In order to get it working after suspend see [below](#make-driver-load-correctly-after-suspend)
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 # Additional Notes
 
