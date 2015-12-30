@@ -245,6 +245,7 @@ And paste this in and save file:
 case $1 in
     resume|thaw)
         logger -t pm 'Loading facetimehd kernel module'
+        /sbin/rmmod bdc_pci
         /sbin/modprobe facetimehd
         ;;
     suspend|hibernate)
