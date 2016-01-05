@@ -183,7 +183,7 @@ videobuf2_dma_sg       20480  1 facetimehd
 videobuf2_core         57344  1 facetimehd
 videodev              176128  3 v4l2_common,facetimehd,videobuf2_core
 ```
-- It the moment the kernel module is not loaded automatically. If you would like the kernel module to be loaded at system startup add the following line to `/etc/init.d/after.local` 
+- At the moment the kernel module is not loaded automatically. If you would like the kernel module to be loaded at system startup add the following line to `/etc/init.d/after.local` 
 ```
 modprobe facetimehd
 ```
@@ -196,7 +196,6 @@ zypper install mplayer
 - As user start mplayer: `mplayer tv://`
 - By the way, the Packman repo provides a driver for the WiFi card (Broadcom):
 `zypper install broadcom-wl`
-
 
 IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
