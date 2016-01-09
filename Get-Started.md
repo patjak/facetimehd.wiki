@@ -59,23 +59,9 @@ Tested on Fedora 23. - Extract firmware file as described in [Firmware extractio
 
 Everything should load fine. Check with command dmesg, the main driver should have loaded and ignore the error about the missing .dat file in the firmware directory (these are the calibration files, we do not have them yet).
 
-Time for testing: get mplayer (requires the [RPMfusion repositories] (http://rpmfusion.org/Configuration))
+Time for testing: launch Cheese and enjoy your own smily face :-)
 
-Launch mplayer: `mplayer tv://`    and enjoy your own smily face :-)
-
-The driver breaks on suspend / resume, so add a script to unload / reload the driver:
-`vi /usr/lib/systemd/system-sleep/remove-facetimehd.sh`
-
-```
-   #!/bin/bash
-   [ "$1" = "post" ] && exec /usr/sbin/modprobe facetimehd
-   [ "$1" = "pre" ] && exec /usr/sbin/rmmod facetimehd
-   exit 0
-```
-Save and exit then:
-```
-chmod +x /usr/lib/systemd/system-sleep/remove-facetimehd.sh
-```
+The driver now handles suspend / resume properly, you're all set.
 
 IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
