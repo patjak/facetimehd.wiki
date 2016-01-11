@@ -81,7 +81,7 @@ linux-headers may be slightly different e.g. linux-headers-4.3.0-1-amd64, you ca
 Alternatively if you are really lazy just: `# install`
 - Run depmod for the kernel to be able to find and load it: `# depmod`
 - Load kernel module: `# modprobe facetimehd`
-- try it out: `$ mpv tv://`
+- try it out: `$ mplayer tv://`
 
 IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
