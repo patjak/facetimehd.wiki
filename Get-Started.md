@@ -41,6 +41,7 @@ Now continue with one of
 
 * [Fedora](#get-started-on-fedora)
 * [Debian](#get-started-on-debian)
+* [Ubuntu](#get-started-on-ubuntu)
 * [Arch](#get-started-on-arch)
 * [Gentoo](#get-started-on-gentoo)
 * [OpenSUSE](#get-started-on-opensuse)
@@ -84,6 +85,10 @@ Alternatively if you are really lazy just: `# install`
 - try it out: `$ mplayer tv://`
 
 IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
+
+## Get Started on Ubuntu
+
+All the steps are almost the same as Debian.  The only difference is to put the firmware.bin into `/lib/firmware/facetimehd/` instead of `/usr/lib/firmware/facetimehd/`.
 
 ## Get started on Arch
 
