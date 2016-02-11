@@ -25,6 +25,7 @@ It's a mix of probing, reverse engineering, reading up on similar hardware, gues
 * The driver will complain about 1871_01XX.dat (or similarly named) files missing. This error can be ignored. The .dat files contains sensor calibration settings that will improve image quality. The error looks something like this: 
 ```Direct firmware load for facetimehd/1871_01XX.dat failed with error -2```. Ignore it.
 * No /dev/video0 device appears after loading the module. This can be because the bdc_pci module is already loaded. Make sure you unload or blacklist bdc_pci before loading the facetimehd module: ```modprobe -r bdc_pci```.
+* The driver will not compile for 4.5 and later kernels. Will fix this up when we're in good enough shape for mainlining.
 
 ### How can I help?
 * Code contributions are welcome.
