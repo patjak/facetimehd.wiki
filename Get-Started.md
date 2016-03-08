@@ -76,7 +76,7 @@ IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM
 
 - Extract and install the firmware file as described in [Firmware extraction](#firmware-extraction).
 - Install the dependencies : `# apt-get install linux-headers git kmod checkinstall`  
-linux-headers may be slightly different e.g. linux-headers-4.3.0-1-amd64, you can check which kernel version you are running with `uname -a`
+linux-headers may be slightly different e.g. linux-headers-4.3.0-1-amd64, you can check which kernel version you are running with `uname -r`
 - Clone the driver's code: `$ git clone https://github.com/patjak/bcwc_pcie.git`
 - Change into that dir: `$ cd bcwc_pcie`
 - Build the kernel module: `$ make`
