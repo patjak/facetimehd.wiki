@@ -1,4 +1,4 @@
-# Welcome to the bcwc_pcie wiki!
+# Welcome to the FacetimeHD linux driver wiki!
 The goal of this project is to write a Linux driver for the Broadcom 1570 PCIe webcam.
 
 ## Current Status
