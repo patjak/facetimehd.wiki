@@ -1,6 +1,10 @@
 # Welcome to the FacetimeHD linux driver wiki!
 The goal of this project is to write a Linux driver for the FacetimeHD (Broadcom 0x1570) PCIe webcam.
 
+## Issues and discussion
+There is no mailing list for the driver but some discussions take place at #facetimehd on irc.freenode.net
+Feel free to join and ask your questions, or help out by answering other people. Issues can be reported here on github but please make sure your issue is not already answered and/or not covered in the "Known issues" section below.
+
 ## Current Status
 The driver is now able to stream video. It can be accessed through the V4L2 API. It is still experimental so your mileage may vary.
 
