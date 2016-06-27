@@ -20,9 +20,6 @@ According to Apple the following models contain a Facetime HD camera and should 
 
 See [Getting Started](Get-Started) for instructions on driver installation and usage.
 
-# Approach
-It's a mix of probing, reverse engineering, reading up on similar hardware, guessing, etc.
-
 # Known issues
 * Suspend / resume doesn't work properly. Suspending must be done with the device closed.
 * Only firmware version 1.43 is known to work with the driver. Newer versions might also work but 1.43 is highly recommended.
