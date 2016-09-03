@@ -285,4 +285,4 @@ And if none of the two above worked try: `mplayer -vo gl3 tv://`
 
 ## If you get a corrupted image in Cheese
 
-This is because some linux applications does not support high resolution cameras. To fix this go to Cheese settings and change the resolution to something lower. Then turn the computer OFF, and ON again. (Not reboot). This should fix the corrupted image.
+This is because some Linux applications do not support high resolution cameras. To fix this go to Cheese settings and change the resolution to something lower. Then turn the computer OFF, and ON again. (Not reboot). This should fix the corrupted image.
