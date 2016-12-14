@@ -19,6 +19,7 @@ According to Apple the following models contain a Facetime HD camera and should 
  * MacBook Pro (15", since early 2011)
  * MacBook Pro (17", since early 2011)
  * MacBook Pro (13", since early 2011)
+ * Thunderbolt display
 
 See [Getting Started](Get-Started) for instructions on driver installation and usage.
 
