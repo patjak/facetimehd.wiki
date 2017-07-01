@@ -91,7 +91,7 @@ Alternatively if you are really lazy just: `# make install`
 - Load kernel module: `# modprobe facetimehd`
 - try it out: `$ mplayer tv://`
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE [ADDITIONAL NOTES](Additional Notes) SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get Started on Ubuntu
 
