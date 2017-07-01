@@ -229,7 +229,7 @@ zypper install mplayer
 `zypper install broadcom-wl`
 - In order to update the driver later to the newest version, change to the folder where your have cloned the driver's code `cd bcwc_pcie` run `git pull` followed by `make clean; make; make install`. 
 
-IF YOU ENCOUNTER ANY ISSUES LOOK AT THE "ADDITIONAL NOTES" SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
+IF YOU ENCOUNTER ANY ISSUES LOOK AT THE [ADDITIONAL NOTES](#additional-notes) SECTION ON THE BOTTOM OF THIS PAGE OR REPORT AN ISSUE
 
 ## Get Started on NixOS
 
