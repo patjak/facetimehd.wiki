@@ -124,7 +124,7 @@ This assumes you have already followed the Debian/Ubuntu deb package steps. You 
 - Build the module: `# dkms build -m facetimehd -v 0.1`
 - Build a Debian source package: `# dkms mkdsc -m facetimehd -v 0.1 --source-only`
 - Build a Debian binary package: `# dkms mkdeb -m facetimehd -v 0.1 --source-only`
-- Copy deb locally: `# cp /var/lib/dkms/facetimehd/0.1/deb/facetimehd-dkms_0.1_all.deb ~`
+- Copy deb locally: `# cp /var/lib/dkms/facetimehd/0.1/deb/facetimehd-dkms_0.1_all.deb /root/`
 - Get rid of the local build files: `# rm -r /var/lib/dkms/facetimehd/`
 - Install the new deb package: `# dpkg -i /root/facetimehd-dkms_0.1_all.deb`
 
