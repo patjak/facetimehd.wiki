@@ -52,6 +52,9 @@ Now continue with one of
 * [NixOS](#get-started-on-nixos)
 
 ## Get Started on Fedora
+
+RPMs are [available](https://ktdreyer.fedorapeople.org/macbook/) for active Fedora versions ([packaging code](https://github.com/ktdreyer/facetimehd-kmod-rpm)).
+
 Tested on Fedora 23. - Extract firmware file as described in [Firmware extraction](#firmware-extraction)
 - Become root `sudo su -`
 - Install packages kernel-devel (if you installed the Wireless Card driver, you likely already have it): `dnf install kernel-devel`
