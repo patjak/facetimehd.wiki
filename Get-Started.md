@@ -103,7 +103,7 @@ All the steps are the same as Debian. (The only difference is that the firmware.
 
 ## Ubuntu installation script
 
-To be placed outside the `bcwc_pcie` folder. Run with `bash script.sh`
+This may be used as an alternative to the manual installation steps described above. Works on Ubuntu 16.04. To be placed outside the `bcwc_pcie` folder. Run with `bash script.sh`
 
     #!/bin/bash
 
