@@ -34,11 +34,6 @@ See [Getting Started](Get-Started) for instructions on driver installation and u
 ### How can I help?
 * Code contributions are welcome.
 * Test the driver and report any issues
-* You can also add to the bounty on Bountysource which gets passed on when the driver becomes sufficiently functional.
-
-Note that this was started independently by members of the crowd here to help encourage and thank the developer(s) and never asked for by the developer(s).
-
-[https://www.bountysource.com/issues/7700750-basic-functionality](https://www.bountysource.com/issues/7700750-basic-functionality)
 
 An outline of getting the web cam working in an OS X VM using QEMU.<br />
 [http://chrisrjones.com/articles/How-to-get-the-broadcom-pci-1570-web-cam-working-in-Linux-using-qemu-with-OS-X-VM](http://chrisrjones.com/articles/How-to-get-the-broadcom-pci-1570-web-cam-working-in-Linux-using-qemu-with-OS-X-VM)
