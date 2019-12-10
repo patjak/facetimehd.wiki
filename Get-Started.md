@@ -38,6 +38,9 @@ Found matching hash from OS X, El Capitan 10.11.5
 Copying firmware into '/usr/lib/firmware/facetimehd'
 ```
 
+## Sensor calibration files
+To extract the sensor calibration files see: https://github.com/patjak/bcwc_pcie/wiki/Extracting-the-sensor-calibration-files
+
 ## Installation
 
 Now continue with one of
