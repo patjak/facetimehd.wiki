@@ -55,7 +55,9 @@ Now continue with one of
 
 ## Get Started on Fedora
 
-RPMs are [available](https://ktdreyer.fedorapeople.org/macbook/) for active Fedora versions ([packaging code](https://github.com/ktdreyer/facetimehd-kmod-rpm)).
+DKMS RPMs are [available](https://copr.fedorainfracloud.org/coprs/frgt10/facetimehd-dkms/) for active Fedora versions ([packaging code](https://github.com/frgt10/facetimehd-dkms)).
+
+Kmod RPMs are [available](https://ktdreyer.fedorapeople.org/macbook/) for Fedora 27-29 ([packaging code](https://github.com/ktdreyer/facetimehd-kmod-rpm)).
 
 Tested on Fedora 23. - Extract firmware file as described in [Firmware extraction](#firmware-extraction)
 - Become root `sudo su -`
