@@ -260,6 +260,11 @@ The firmware ebuild will download a partial OS X 10.11 upgrade and extract the f
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
 ## Get Started on openSUSE
+Prebuilt packages are available for Leap 15.1, Leap 15.2 and Tumbleweed:
+
+(https://software.opensuse.org/search?utf8=%E2%9C%93&baseproject=ALL&q=facetimehd)
+
+You need to install the facetimehd-kmp-default and facetimehd-firmware package. The facetimehd-firmware package will download and install the firmware so an internet connection is required when installing. For older versions of openSUSE follow the instructions below.
 
 - You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19 (not tested)
 - Extract firmware file as described in [Firmware extraction](#firmware-extraction)
