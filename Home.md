@@ -1,6 +1,9 @@
 # Welcome to the FacetimeHD linux driver wiki!
 This repository contains a Linux driver for the Apple FacetimeHD PCIe webcams.
 
+## Installation
+See [Installation](https://github.com/patjak/bcwc_pcie/wiki/Installation) for how to install on your distro
+
 ## Issues and discussion
 There is no mailing list for the driver but some discussions take place at #facetimehd on irc.freenode.net
 
