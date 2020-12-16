@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 * [Fedora](#get-started-on-fedora)
 * [Debian](#get-started-on-debian)
