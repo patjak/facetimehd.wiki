@@ -35,7 +35,9 @@ Copying firmware into '/usr/lib/firmware/facetimehd'
 ```
 
 ## Sensor calibration files
-To extract the sensor calibration files see: https://github.com/patjak/bcwc_pcie/wiki/Extracting-the-sensor-calibration-files
+The camera works fine without the sensor calibration files but can produce incorrect colors.
+
+To extract the sensor calibration files from the OS X driver see: [Extracting the sensor calibration files](https://github.com/patjak/bcwc_pcie/wiki/Extracting-the-sensor-calibration-files)
 
 ## Installation
 See the [Installation page](https://github.com/patjak/bcwc_pcie/wiki/Installation) for instructions
