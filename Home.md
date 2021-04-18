@@ -35,3 +35,4 @@ Confirmed to work on MacBook Pro (13", Late 2013) by Hamish McIntyre-Bhatty.
 * The driver will complain about 1871_01XX.dat (or similarly named) files missing. This error can be ignored. The .dat files contains sensor calibration settings that will improve image quality. The error looks something like this: 
 ```Direct firmware load for facetimehd/1871_01XX.dat failed with error -2```. Ignore it.
 * No /dev/video0 device appears after loading the module. This can be because the bdc_pci module is already loaded. Make sure you unload or blacklist bdc_pci before loading the facetimehd module: ```modprobe -r bdc_pci```.
+* A reboot may be required after installing and compiling the modules, as was the case on a MacBook Pro (13", Late 2013).
