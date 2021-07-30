@@ -152,7 +152,7 @@ http://www.xkyle.com/building-linux-packages-for-kernel-drivers/
 
 ## Get started on Arch
 
-There is [AUR package](https://aur.archlinux.org/packages/bcwc-pcie-git/) available, and [another one](https://aur.archlinux.org/packages/bcwc-pcie-firmware/) for the firmware itself (the separation will make upgrades less painful, and don't force you to keep `firmware.bin` around forever).
+There is [AUR package](https://aur.archlinux.org/packages/bcwc-pcie-git/) available, and [another one](https://aur.archlinux.org/packages/facetimehd-firmware/) for the firmware itself (the separation will make upgrades less painful, and don't force you to keep `firmware.bin` around forever). Installing `bcwc-pcie-git` will pull in `facetimehd-firmware` as a dependency.
 
 If you want to install the kernel module manually, instead, you should:
 
