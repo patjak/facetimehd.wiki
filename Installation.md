@@ -106,8 +106,8 @@ This may be used as an alternative to the manual installation steps described ab
     sudo depmod
     printf "done\n\n";
 
-    printf "Running modprobe --remove --quiet bdc_pci\n";
-    sudo modprobe -r bdc_pci
+    printf "modprobe remove bdc_pci (if it exists)\n";
+    sudo modprobe -remove --quiet bdc_pci
     printf "done\n\n";
 
     printf "Loading driver\n";
