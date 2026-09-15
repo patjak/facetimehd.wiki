@@ -10,7 +10,7 @@ Generated from driver `master` at `c5c7fac` and a `firmware.bin` extracted with 
 
 # By group
 
-Group is the first word after `CISP_CMD_`, `CISP_CMD_CH_` or `CISP_CMD_APPLE_CH_`.
+Group is the first word of the name once `CISP_CMD_`, an optional `APPLE_` and an optional `CH_` are removed.
 
 | group | declared | used by the driver |
 |---|---:|---:|
@@ -97,7 +97,7 @@ MacBookPro14,1, September 2026, channel 0, read in `fthd_start_channel()` just b
 | `CISP_CMD_CH_AE_GAIN_CAP_MIN_GET` | 256 |  |
 | `CISP_CMD_CH_AE_GAIN_CAP_MAX_WITH_EXP_GET` | 0 |  |
 | `CISP_CMD_CH_AE_GAIN_CAP_OFF_GET` | 0 |  |
-| `CISP_CMD_APPLE_CH_AE_MAX_FRAMERATE_GAIN_LIMIT_GET` | 1920 | meaning unknown |
+| `CISP_CMD_APPLE_CH_AE_MAX_FRAMERATE_GAIN_LIMIT_GET` | 1920 | moves the delivered frame rate between the minimum and the maximum (see below) |
 | `CISP_CMD_CH_AE_MODE_GET` | 0 |  |
 | `CISP_CMD_CH_AE_TARGET_GET` | 200 |  |
 | `CISP_CMD_CH_AE_FRAME_RATE_MIN_GET` | 7672 | frames per second × 256, i.e. 29.97 |
@@ -114,9 +114,22 @@ MacBookPro14,1, September 2026, channel 0, read in `fthd_start_channel()` just b
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `INTEGRATION_TIME_MAX` | 33 | 40 | 50 | 66 | 100 | 133 | 199 | 249 | 332 | 399 | 499 | 997 |
 
+`CISP_CMD_APPLE_CH_AE_MAX_FRAMERATE_GAIN_LIMIT_SET` sets how readily the auto exposure lowers the frame rate: low values let it fall to the minimum, high values keep it at the maximum. Measured with the minimum frame rate at 15 fps, the maximum at 30 and the gain cap at 32768, in daylight, each value read back as set:
+
+| `MAX_FRAMERATE_GAIN_LIMIT` | delivered fps |
+|---:|---:|
+| 256 | 15.04 |
+| 960 | 15.04 |
+| 1920 (default) | 22.42, 19.62 (two runs) |
+| 3840 | 30.08 |
+| 7680 | 30.08 |
+| 16384 | 30.08 |
+
+It has no effect with the driver as it is: `fthd_start_channel()` sends the same value as the minimum and the maximum frame rate, so there is no room below the maximum to fall into.
+
 # Reading a command
 
-The `_GET` commands in the table above take the channel and return one `u32` in the same buffer:
+The `_GET` commands that returned a value above take the channel and return one `u32` in the same buffer:
 
     struct isp_cmd_ch_u32 {
         u32 channel;
