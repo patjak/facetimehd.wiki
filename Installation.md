@@ -1,12 +1,14 @@
 # Installation
 
+The driver needs the camera firmware first: see [Firmware extraction](Get-Started#firmware-extraction). Packages that install the firmware for you are noted below.
+
 * [Fedora](#get-started-on-fedora)
-* [Debian](#get-started-on-debian)
-* [Ubuntu](#get-started-on-ubuntu)
+* [Debian and Ubuntu](#get-started-on-debian-and-ubuntu)
 * [Arch](#get-started-on-arch)
 * [Gentoo](#get-started-on-gentoo)
-* [OpenSUSE](#get-started-on-opensuse)
+* [openSUSE](#get-started-on-opensuse)
 * [NixOS](#get-started-on-nixos)
+* [Setting up DKMS (auto-compile on kernel update)](#setting-up-dkms-auto-compile-on-kernel-update)
 
 ## Get Started on Fedora
 
@@ -14,131 +16,26 @@ DKMS RPMs are [available](https://copr.fedorainfracloud.org/coprs/frgt10/facetim
 
 Kmod RPMs are [available](https://copr.fedorainfracloud.org/coprs/mulderje/facetimehd-kmod/) for active Fedora versions ([packaging code](https://github.com/mulderje/facetimehd-kmod-rpm)). Note: forked from the abandoned [original kmod packaging code](https://github.com/ktdreyer/facetimehd-kmod-rpm).
 
-## Setting up DKMS (auto-compile on kernel update)
+To build from source instead, install `dkms` and the kernel headers (`# dnf install dkms kernel-devel git`) and follow [Setting up DKMS](#setting-up-dkms-auto-compile-on-kernel-update).
 
-This assumes you have already followed the Fedora steps. You will need to verify `dkms.conf` that the module name `facetimehd` and version number `0.1` are correct and either update the `dkms.conf` or adjust the instructions where `-m` and `-v` are used.
-
-- Install needed packages: `# dnf install dkms`
-- Make a directory to work from: `# mkdir /usr/src/facetimehd-0.1`
-- Change into the git repo dir: `$ cd facetimehd`
-- Copy files over: `# cp -r * /usr/src/facetimehd-0.1/`
-- Change into that dir: `# cd /usr/src/facetimehd-0.1/`
-- Clear out previous compile: `# make clean`
-- Register the new module with DKMS: `# dkms add -m facetimehd -v 0.1`
-- Build the module: `# dkms build -m facetimehd -v 0.1`
-- Install the module: `# dkms install -m facetimehd -v 0.1`
-
-See [Additional Notes](#additional-notes) below in case you come across any issues.
-
-## Get Started on Debian
-(very similar to arch instructions, which I copied and altered a bit ;) because I am lazy / efficient)
-
-**before you start, use `uname -r` to ensure that you are running Linux kernel 4.4 or later or the driver will not work!**
+## Get Started on Debian and Ubuntu
 
 `#` indicates as root, you can use sudo if you prefer.  
 `$` indicates as normal user
 
-- Install the missing Debian dependencies to extract the firmware (`# apt install xz-utils curl cpio make`)
-- Extract and install the firmware file as described in [Firmware extraction](Get-Started#firmware-extraction).
-- Install the dependencies: (`# apt-get install linux-headers-generic git kmod libssl-dev checkinstall`)
-    - or try manually finding the right `linux-headers` package e.g. `linux-headers-4.3.0-1-amd64`, you can check which kernel version you are running with `$ uname -r`
+- Extract and install the firmware as described in [Firmware extraction](Get-Started#firmware-extraction). Its default download needs `curl`, `xz-utils` and `make`: `# apt install curl xz-utils make`
+- Install the build dependencies, with the headers of the kernel you are running: `# apt install git dkms linux-headers-$(uname -r)`
+    - So that DKMS can rebuild the module for future kernels, also install the headers metapackage of your kernel flavour, which pulls in the headers of each new kernel: for the standard kernels, `linux-headers-amd64` on Debian and `linux-headers-generic` on Ubuntu.
 - Clone the driver's code: `$ git clone https://github.com/patjak/facetimehd.git`
-- Change into that dir: `$ cd facetimehd`
-- Build the kernel module: `$ make`
-- Generate dkpg and install the kernel module, this is easy to uninstall later: `# checkinstall`  
-Alternatively if you are really lazy just: `# make install`
-- Run depmod for the kernel to be able to find and load it: `# depmod`
-- Load kernel module: `# modprobe facetimehd`
-- try it out: `$ mplayer tv://`
+- Follow [Setting up DKMS](#setting-up-dkms-auto-compile-on-kernel-update).
+
+To only try the driver without DKMS: `$ cd facetimehd`, `$ make`, `# make install`, `# depmod`, `# modprobe facetimehd`. A module installed this way has to be rebuilt by hand after every kernel update.
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
-## Get Started on Ubuntu
-
-All the steps are the same as Debian. (The only difference is that the firmware.bin is copied into `/lib/firmware/facetimehd/` instead of `/usr/lib/firmware/facetimehd/`, but the script does that for you.)
-
-
-## Ubuntu installation script
-
-This may be used as an alternative to the manual installation steps described above. Works on Ubuntu 16.04. To be placed outside the `facetimehd` folder. Run with `bash script.sh`
-
-```sh
-#!/bin/bash
-
-
-cd facetimehd/firmware
-
-printf "Compiling firmware\n";
-make
-printf "done\n\n";
-
-printf "Installing firmware\n";
-sudo make install
-printf "done\n\n";
-
-cd ..
-
-printf "Compiling driver\n";
-make
-printf "done\n\n";
-
-printf "Installing driver\n";
-sudo make install
-printf "done\n\n";
-
-printf "Running depmod\n";
-sudo depmod
-printf "done\n\n";
-
-printf "modprobe remove bdc_pci (if it exists)\n";
-sudo modprobe -remove --quiet bdc_pci
-printf "done\n\n";
-
-printf "Loading driver\n";
-sudo modprobe facetimehd
-printf "done\n\n";
-```
-
-If `sudo modprobe facetimehd` fails, run `dmesg`. If you get `facetimehd: version magic '4.13.0-37-generic SMP mod_unload ' should be '4.13.0-38-generic SMP mod_unload '`, or similar, you may manually edit the file via `sudo vim /lib/modules/4.13.0-38-generic/extra/facetimehd.ko` and replace `vermagic=4.13.0-37-generic SMP mod_unload` with `vermagic=4.13.0-38-generic SMP mod_unload`. Then you may be able to `sudo modprobe facetimehd` without any issues.
-
-
-## Suspend on 16.04 and later (systemd)
-As long as suspend is not working you can use the following approach to make the module unload on suspend:
-
-[Systemd Module Unload Script](https://gist.github.com/mauron85/f764c88d2dc47af157487a7a318dd35b)
-
-Just add facetimehd to /etc/suspend-modules.conf then.
-
-Also: Don't forget to add a file /etc/modprobe.d/blacklist-facetimehd.conf with the line
-`blacklist bdc_pci` to prevent bdc_pci from being auto-loaded.
-
-
-## Setting up DKMS (auto-compile on kernel update)
-
-This assumes you have already followed the Debian/Ubuntu deb package steps. You will need to verify `dkms.conf` that the module name `facetimehd` and version number `0.1` are correct and either update the `dkms.conf` or adjust the instructions where `-m` and `-v` are used.
-
-- Install needed packages: `# apt install debhelper dkms`
-- Remove old package if installed: `# dpkg -r bcwc-pcie `
-- Make a directory to work from: `# mkdir /usr/src/facetimehd-0.1`
-- Change into the git repo dir: `$ cd facetimehd`
-- Copy files over: `# cp -r * /usr/src/facetimehd-0.1/`
-- Change into that dir: `# cd /usr/src/facetimehd-0.1/`
-- Remove any previous debs and backups: `# rm backup-*tgz bcwc-pcie_*deb`
-- Clear out previous compile: `# make clean`
-- Register the new module with DKMS: `# dkms add -m facetimehd -v 0.1`
-- Build the module: `# dkms build -m facetimehd -v 0.1`
-- Build a Debian source package: `# dkms mkdsc -m facetimehd -v 0.1 --source-only`
-- Build a Debian binary package: `# dkms mkdeb -m facetimehd -v 0.1 --source-only`
-- Copy deb locally: `# cp /var/lib/dkms/facetimehd/0.1/deb/facetimehd-dkms_0.1_all.deb /root/`
-- Get rid of the local build files: `# rm -r /var/lib/dkms/facetimehd/`
-- Install the new deb package: `# dpkg -i /root/facetimehd-dkms_0.1_all.deb`
-
-If you have any trouble, please read this guide on making a DKMS package:
-http://www.xkyle.com/building-linux-packages-for-kernel-drivers/
-
 ## Get started on Arch
 
-There is an AUR package for the driver, [`facetimehd-dkms`](https://aur.archlinux.org/packages/facetimehd-dkms), along with an optional package for the sensor calibration data, [`facetimehd-data`](https://aur.archlinux.org/packages/facetimehd-data).
+There is an AUR package for the driver, [`facetimehd-dkms`](https://aur.archlinux.org/packages/facetimehd-dkms), along with [`facetimehd-firmware`](https://aur.archlinux.org/packages/facetimehd-firmware) for firmware 1.43.0 and an optional package for the sensor calibration data, [`facetimehd-data`](https://aur.archlinux.org/packages/facetimehd-data). The 12-inch MacBook needs firmware 5.60.0 instead, from [Firmware extraction](Get-Started#firmware-extraction).
 
 If you want to install the kernel module manually instead:
 
@@ -149,94 +46,31 @@ If you want to install the kernel module manually instead:
 - Install kernel module: `make install`
 - Run depmod for kernel to be able to find and load it: `depmod`
 - Load kernel module: `modprobe facetimehd`
-- Try it with an application of choice, mpv for example: `mpv tv://`
+- Try it with an application of choice, mpv for example: `mpv av://v4l2:/dev/video0`
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
 ## Get Started on Gentoo
 
-On Gentoo it is no longer necessary to extract the firmware from a running OS X.
-Simply use the `bcwc_pcie` ebuild from https://github.com/toaster/gentoo-overlay.git.
+Earlier versions of this page pointed to the ebuilds in the [toaster overlay](https://github.com/toaster/gentoo-overlay) (`media-video/bcwc_pcie`, `media-video/apple_facetimehd_firmware`). They no longer work with current Gentoo: the driver ebuild inherits the `eutils` and `linux-mod` eclasses, which Gentoo removed in 2024 and 2026, and the overlay was last updated in March 2020.
 
-The following steps have to be performed as `root`.
-
-### Adding the overlay using `layman`
-
-First create a local overlay list:
-```sh
-echo '<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE repositories SYSTEM "/dtd/repositories.dtd">
-<repositories xmlns="" version="1.0">
-  <repo quality="experimental" status="unofficial">
-    <name>toaster</name>
-    <description>toasters own ebuilds</description>
-    <homepage>https://github.com/toaster/gentoo-overlay</homepage>
-    <owner type="project">
-       <email>tilo@pruetz.net</email>
-       <name>Tilo Prütz</name>
-    </owner>
-    <source type="git">https://github.com/toaster/gentoo-overlay.git</source>
-    <feed>https://github.com/feeds/toaster/commits/gentoo-overlay/master</feed>
-  </repo>
-</repositories>' > /etc/layman/overlays/toaster.xml
-```
-
-Then make it known to layman and add it to your local overlays:
-```sh
-layman -L
-layman -a toaster
-```
-
-### Install the driver
-
-Note that you have to set the `~amd64` keyword for the driver package and for `media-video/apple_facetimehd_firmware`. How this is done in detail depends on how you manage your keywords.
-
-```sh
-emerge -av media-video/bcwc_pcie
-```
-
-The firmware ebuild will download a partial OS X 10.11 upgrade and extract the firmware from it. It is not necessary to boot OS X and extract it manually.
+Build from source instead. Install the firmware as described in [Firmware extraction](Get-Started#firmware-extraction), then either `emerge sys-kernel/dkms` and follow [Setting up DKMS](#setting-up-dkms-auto-compile-on-kernel-update), or build it manually: `emerge dev-vcs/git`, clone the driver (`git clone https://github.com/patjak/facetimehd.git && cd facetimehd`), run `make`, and as root `make install`, `depmod` and `modprobe facetimehd`. Both need the sources or headers of the running kernel. These steps have not been tested on Gentoo.
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
 ## Get Started on openSUSE
-Prebuilt packages are available for Leap 15.1, Leap 15.2 and Tumbleweed:
+Prebuilt packages are available for Leap 16.0 and Tumbleweed in the `hardware` repository:
 
 (https://software.opensuse.org/search?utf8=%E2%9C%93&baseproject=ALL&q=facetimehd)
 
-You need to install the facetimehd-kmp-default and facetimehd-firmware package. The facetimehd-firmware package will download and install the firmware so an internet connection is required when installing. For older versions of openSUSE follow the instructions below.
+You need to install the facetimehd-kmp-default and facetimehd-firmware package. The facetimehd-firmware package will download and install firmware 1.43.0 when it is installed, so an internet connection is required. It does not install the sensor calibration files, and the 12-inch MacBook needs firmware 5.60.0: for either, use [Firmware extraction](Get-Started#firmware-extraction) instead. On Tumbleweed:
+```sh
+zypper addrepo https://download.opensuse.org/repositories/hardware/openSUSE_Tumbleweed/hardware.repo
+zypper install facetimehd-kmp-default facetimehd-firmware
+```
+On Leap 16.0, use `https://download.opensuse.org/repositories/hardware/16.0/hardware.repo` instead.
 
-- You need a least openSUSE Leap 42.1. If you are running openSUSE 13.2 upgrade to openSUSE Leap 42.1 (https://en.opensuse.org/SDB:System_upgrade) or install a kernel >= 3.19 (not tested)
-- Extract firmware file as described in [Firmware extraction](Get-Started#firmware-extraction)
-- Become root `su -`
-- Install packages kernel-devel and git: `zypper install kernel-devel git`
-- Clone the driver's code: `git clone https://github.com/patjak/bcwc_pcie.git`
-- Change into directory: `cd bcwc_pcie`
-- Build the kernel module: `make`
-- Install the kernel module: `make install`
-- Run `depmod`
-- Load the module: `modprobe facetimehd`
-- Check if all relevant modules a loaded: `lsmod | grep facetimehd`
-```
-facetimehd            102400  0 
-videobuf2_dma_sg       20480  1 facetimehd
-videobuf2_core         57344  1 facetimehd
-videodev              176128  3 v4l2_common,facetimehd,videobuf2_core
-```
-- At the moment the kernel module is not loaded automatically. If you would like the kernel module to be loaded at system startup add the following line to `/etc/init.d/after.local` (Note that this is not yet recommended since the driver is not 100% stable) 
-```sh
-modprobe facetimehd
-```
-- In order to get it working after suspend see [below](#make-driver-load-correctly-after-suspend)
-- To test the camera install mplayer from Packman repo. If not yet done add Packman repo first
-```sh
-zypper addrepo -f http://packman.inode.at/suse/openSUSE_Leap_42.1/ packman
-zypper install mplayer
-```
-- As user start mplayer: `mplayer tv://`
-- By the way, the Packman repo provides a driver for the WiFi card (Broadcom):
-`zypper install broadcom-wl`
-- In order to update the driver later to the newest version, change to the folder where your have cloned the driver's code `cd bcwc_pcie` run `git pull` followed by `make clean; make; make install`. 
+To build from source instead, install `kernel-default-devel`, `git` and `dkms` and follow [Setting up DKMS](#setting-up-dkms-auto-compile-on-kernel-update).
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
@@ -251,42 +85,50 @@ See [Additional Notes](#additional-notes) below in case you come across any issu
   nixpkgs.config.allowUnfree = true;
 ```
 
+   Add `hardware.facetimehd.withCalibration = true;` to install the sensor calibration files as well.
+
 2. Execute `nixos-rebuild boot` to rebuild the configuration
 3. Reboot
 
 See [Additional Notes](#additional-notes) below in case you come across any issues.
 
+## Setting up DKMS (auto-compile on kernel update)
+
+DKMS builds the module for the running kernel. `dkms.conf` sets `AUTOINSTALL="yes"`, so the distribution's DKMS integration rebuilds the module when a new kernel is installed, as long as that kernel's headers are installed too. This needs the `dkms` package and the kernel headers.
+
+Run these in one shell, from the cloned `facetimehd` directory. The DKMS version comes from `PACKAGE_VERSION` in the driver's `dkms.conf`:
+```sh
+V=$(sed -n 's/^PACKAGE_VERSION=//p' dkms.conf); echo "$V"
+sudo mkdir /usr/src/facetimehd-$V
+sudo cp -r * /usr/src/facetimehd-$V/
+sudo dkms add -m facetimehd -v $V
+sudo dkms build -m facetimehd -v $V
+sudo dkms install -m facetimehd -v $V
+sudo modprobe facetimehd
+```
+If you work in a root shell instead of using `sudo`, set `V` in that shell.
+
+To update to a newer driver revision, remove the installed one first, since `dkms.conf` keeps the same version. `dkms status facetimehd` shows the installed version (for example `facetimehd/0.7.0.1, ...`); use it here:
+```sh
+OLD=0.7.0.1    # the version dkms status shows
+sudo dkms remove -m facetimehd -v "$OLD" --all &&
+    sudo rm -r -- "/usr/src/facetimehd-$OLD"
+```
+Then `git pull` and repeat the steps above. Installing the new module does not replace the one already loaded: it takes effect after a reboot, or after closing every application that uses the camera and running `sudo modprobe -r facetimehd && sudo modprobe facetimehd`.
+
+With Secure Boot enabled, the kernel only loads modules signed with a key it trusts; this page does not cover setting that up.
+
 # Additional Notes
 
 ## /dev/video not created
 
-In some scenarios, you'll have to unload `bdc_pci` before inserting the kernel module, or `/dev/video` (or `/dev/video0`) won't be created. Do this with `modprobe -r bdc_pci`, followed by `modprobe -r facetimehd` and then `modprobe facetimehd`. If that doesn't help you can try `modprobe -r bdc_pci` and `modprobe -a v4l2-common videobuf2-dma-sg videobuf2-core videobuf2-v4l2`.
+On kernels before 5.12, you may have to unload `bdc_pci` before inserting the kernel module, or `/dev/video` (or `/dev/video0`) won't be created. Do this with `modprobe -r bdc_pci`, followed by `modprobe -r facetimehd` and then `modprobe facetimehd`. If that doesn't help you can try `modprobe -r bdc_pci` and `modprobe -a v4l2-common videobuf2-dma-sg videobuf2-core videobuf2-v4l2`. To keep `bdc_pci` from loading on later boots, add a file `/etc/modprobe.d/blacklist-facetimehd.conf` with the line `blacklist bdc_pci`. Linux 5.12 removed `bdc_pci`, so newer kernels are not affected.
 
-## Make driver load correctly after suspend
+## Suspend and resume
 
-~~Putting the computer to suspend and trying to use the camera afterwards makes the computer freeze. Here is a fix for that.~~
-Suspend/resume should now work without any additional fixes. Note that suspend/resume with the device opened is still not supported.
+The driver refuses to suspend while any application has the camera device open, even if it is not streaming, and logs `camera is in use; close video applications before suspend`; close video applications before suspending. Otherwise it shuts the camera down on suspend and tries to bring it back up on resume; whether that works may depend on the machine.
 
-### Make driver load correctly on startup
-If you want the driver to be enabled on startup, extra steps may be required. On Ubuntu, the following should work:  
-
-```sh
-echo facetimehd >> /etc/modules
-```
-
-On most `systemd`-based systems (tested on OpenSUSE):
-```sh
-echo facetimehd | sudo tee /etc/modules-load.d/facetimehd.conf
-```
-
-### For Ubuntu 15.04 and higher (Should work on some other distros too):
-
-Put this in terminal. Use `gedit` or your favorite text editor: 
-`sudo gedit /lib/systemd/system-sleep/99facetimehd`
-or if /lib/systemd/system-sleep does not exist:
-`sudo gedit /usr/lib/systemd/system-sleep/99facetimehd`
-
-Paste this in the empty file:
+If the camera does not come back after resume on your machine, a hook that unloads the module before suspend and loads it again afterwards may work around it. Unloading fails while an application has the camera open. On systemd-based systems, create `/usr/lib/systemd/system-sleep/99facetimehd` (or `/lib/systemd/system-sleep/99facetimehd` where that directory exists) with:
 ```sh
 #!/bin/sh
 case $1/$2 in
@@ -296,37 +138,17 @@ case $1/$2 in
     ;;
   post/*)
     echo "Waking up from $2..."
-    modprobe -r bdc_pci
     modprobe facetimehd
     ;;
 esac
 ```
 
-And save.
+And make it executable: `sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`. On kernels before 5.12, add `modprobe -r bdc_pci` before `modprobe facetimehd`. A [systemd unit](https://gist.github.com/mauron85/f764c88d2dc47af157487a7a318dd35b) that unloads the modules listed in `/etc/suspend-modules.conf` does the same.
 
-Make it executable: 
-`sudo chmod a+x /lib/systemd/system-sleep/99facetimehd`
-or
-`sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`
+## Make driver load correctly on startup
 
-### For Ubuntu 14.10 and lower / Mint 17 (Should work on some other distros too):
-
-Paste this in terminal: `sudo gedit /etc/pm/sleep.d/99_facetimehd`
-
-And paste this in and save file:
+The module is loaded automatically at boot, through the camera's PCI ID. If it is not on your system, load it explicitly. On most `systemd`-based systems:
 ```sh
-#!/bin/sh
-case $1 in
-    resume|thaw)
-        logger -t pm 'Loading facetimehd kernel module'
-        /sbin/rmmod bdc_pci
-        /sbin/modprobe facetimehd
-        ;;
-    suspend|hibernate)
-        logger -t pm 'Removing facetimehd kernel module'
-        /sbin/rmmod facetimehd
-        exit 0
-        ;;
-esac
+echo facetimehd | sudo tee /etc/modules-load.d/facetimehd.conf
 ```
-And make it executable: `sudo chmod a+x /etc/pm/sleep.d/99_facetimehd`
+On Debian and Ubuntu, `echo facetimehd >> /etc/modules` also works.
