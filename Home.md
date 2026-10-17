@@ -2,12 +2,10 @@
 This repository contains a Linux driver for the Apple FacetimeHD PCIe webcams.
 
 ## Installation
-See [Installation](https://github.com/patjak/bcwc_pcie/wiki/Installation) for how to install on your distro
+See [Installation](https://github.com/patjak/facetimehd/wiki/Installation) for how to install on your distro
 
 ## Issues and discussion
-There is no mailing list for the driver but some discussions take place at #facetimehd on irc.freenode.net
-
-Feel free to join and ask your questions, or help out by answering other people. Issues can be reported here on github but please make sure your issue is not already answered and/or not covered in the "Known issues" section below.
+Questions and problem reports go to the [GitHub issues](https://github.com/patjak/facetimehd/issues). Please make sure your issue is not already answered and/or not covered in the "Known issues" section below.
 
 ## Current Status
 The driver is now able to stream video. It can be accessed through the V4L2 API. It is still experimental so your mileage may vary.
@@ -24,18 +22,22 @@ According to Apple the following models contain a Facetime HD camera and should 
  * MacBook Pro (13", since early 2011)
  * Thunderbolt display
 
+The 12-inch MacBook (MacBook8,1, 9,1 and 10,1) needs firmware 5.60.0, which [facetimehd-firmware](https://github.com/patjak/facetimehd-firmware) now fetches by default, and the `1675_01XX.dat` calibration file.
+
+The driver binds to the camera's PCI ID `14e4:1570`; `lspci -nn | grep 14e4:1570` shows whether your Mac has it.
+
 See [Getting Started](Get-Started) for instructions on driver installation and usage.
 
 Confirmed to work on MacBook Pro (13", Late 2013) by Hamish McIntyre-Bhatty.
 
 # Known issues
-* Suspend / resume doesn't work properly. Suspending must be done with the device closed. (See: [workarounds](#workarounds))
-* Only firmware version 1.43 is known to work with the driver. Newer versions might also work but 1.43 is highly recommended.
-* Due to a bug in cpio 2.11 the firmware download script doesn't work. cpio 2.12 or later is required. (See: https://bugzilla.redhat.com/show_bug.cgi?id=1318084)
-* The driver will complain about 1871_01XX.dat (or similarly named) files missing. This error can be ignored. The .dat files contains sensor calibration settings that will improve image quality. The error looks something like this: 
-```Direct firmware load for facetimehd/1871_01XX.dat failed with error -2```. Ignore it.
-* No /dev/video0 device appears after loading the module. This can be because the bdc_pci module is already loaded. Make sure you unload or blacklist bdc_pci before loading the facetimehd module: ```modprobe -r bdc_pci```.
-* A reboot may be required after installing and compiling the modules, as was the case on a MacBook Pro (13", Late 2013).
+* The driver refuses to suspend while any application has the camera device open, even if it is not streaming: it logs `camera is in use; close video applications before suspend` and the suspend fails. Close video applications before suspending. Otherwise it shuts the camera down on suspend and tries to bring it back up on resume; whether that works may depend on the machine. (See: [workarounds](#workarounds))
+* Firmware: [facetimehd-firmware](https://github.com/patjak/facetimehd-firmware) fetches version 5.60.0 by default, which the 12-inch MacBook needs. Version 1.43.0, the previous default, is still available with `make FW_VER=1.43.0`.
+* The default firmware download does not use cpio. The 1.43.0 download (`make FW_VER=1.43.0`) does, and it needs GNU cpio: BusyBox cpio cannot read Apple's archive format, and GNU cpio 2.11 had a bug that broke it (See: https://bugzilla.redhat.com/show_bug.cgi?id=1318084).
+* Without the sensor calibration (set) file for your camera the image works, but the colors are worse. The kernel then reports something like ```Direct firmware load for facetimehd/1871_01XX.dat failed with error -2```, followed by ```set file facetimehd/1871_01XX.dat is missing, continuing without calibration```. `make` and `make install` in [facetimehd-firmware](https://github.com/patjak/facetimehd-firmware) install all eleven calibration files along with the firmware.
+* On kernels before 5.12, no /dev/video0 device may appear after loading the module, because the bdc_pci module claims the camera first. Unload or blacklist bdc_pci before loading the facetimehd module: ```modprobe -r bdc_pci```. Linux 5.12 removed bdc_pci, so newer kernels are not affected.
+* If bdc_pci was already loaded, a reboot may be required after installing and compiling the modules, as was the case on a MacBook Pro (13", Late 2013).
+* With a PipeWire that lacks the fixes in 1.4.10, such as 1.4.2 in Debian 13, GNOME Snapshot and other applications that use PipeWire's GStreamer source get no picture, or a single frame, with the current driver ([#358](https://github.com/patjak/facetimehd/issues/358)). The driver fix is proposed in [#359](https://github.com/patjak/facetimehd/pull/359). On Debian 13, PipeWire 1.6.9 from trixie-backports has the PipeWire fixes.
 
 # Workarounds
-* You can use [facetimehd-toggle](https://github.com/Chamal1120/facetimehd-toggle) to toggle webcam only when needed. This way the driver will be unloaded when not in use and suspend/resume will work properly.
+* You can use [facetimehd-toggle](https://github.com/Chamal1120/facetimehd-toggle) to toggle webcam only when needed. This way the driver will be unloaded when not in use, so it cannot block a suspend.
