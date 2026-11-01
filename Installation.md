@@ -37,6 +37,8 @@ See [Additional Notes](#additional-notes) below in case you come across any issu
 
 There is an AUR package for the driver, [`facetimehd-dkms`](https://aur.archlinux.org/packages/facetimehd-dkms), along with [`facetimehd-firmware`](https://aur.archlinux.org/packages/facetimehd-firmware) for firmware 1.43.0 and an optional package for the sensor calibration data, [`facetimehd-data`](https://aur.archlinux.org/packages/facetimehd-data). The 12-inch MacBook needs firmware 5.60.0 instead, from [Firmware extraction](Get-Started#firmware-extraction).
 
+DKMS builds the module when `facetimehd-dkms` is installed, so install the headers of the kernel you run first: `linux-headers` on Arch, or the package for your kernel on Manjaro, for example `linux618-headers` for 6.18. Without them the package still installs, with only a `Missing ... kernel headers` error from the DKMS hook and no module ([#363](https://github.com/patjak/facetimehd/issues/363)).
+
 If you want to install the kernel module manually instead:
 
 - Extract firmware file as described in [Firmware extraction](Get-Started#firmware-extraction)
