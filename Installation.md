@@ -42,7 +42,7 @@ DKMS builds the module when `facetimehd-dkms` is installed, so install the heade
 If you want to install the kernel module manually instead:
 
 - Extract firmware file as described in [Firmware extraction](Get-Started#firmware-extraction)
-- Install dependencies: `pacman -S linux-headers git kmod`
+- Install dependencies for the standard Arch kernel with `pacman -S --needed base-devel linux-headers git`. For `linux-lts`, use `linux-lts-headers` in place of `linux-headers`. For other kernels, install the matching headers.
 - Clone git repository: `git clone https://github.com/patjak/facetimehd.git && cd facetimehd`
 - Build kernel module: `make`
 - Install kernel module: `make install`
@@ -112,7 +112,7 @@ If you work in a root shell instead of using `sudo`, set `V` in that shell.
 
 To update to a newer driver revision, remove the installed one first, since `dkms.conf` keeps the same version. `sudo dkms status facetimehd` shows the installed version (for example `facetimehd/0.7.0.1, ...`); use it here:
 ```sh
-OLD=0.7.0.1    # the version dkms status shows
+OLD=0.7.0.1
 sudo dkms remove -m facetimehd -v "$OLD" --all &&
     sudo rm -r -- "/usr/src/facetimehd-$OLD"
 ```
@@ -130,22 +130,13 @@ On kernels before 5.12, you may have to unload `bdc_pci` before inserting the ke
 
 The driver refuses to suspend while any application has the camera device open, even if it is not streaming, and logs `camera is in use; close video applications before suspend`; close video applications before suspending. Otherwise it shuts the camera down on suspend and tries to bring it back up on resume; whether that works may depend on the machine.
 
-If the camera does not come back after resume on your machine, a hook that unloads the module before suspend and loads it again afterwards may work around it. Unloading fails while an application has the camera open. On systemd-based systems, create `/usr/lib/systemd/system-sleep/99facetimehd` (or `/lib/systemd/system-sleep/99facetimehd` where that directory exists) with:
-```sh
-#!/bin/sh
-case $1/$2 in
-  pre/*)
-    echo "Going to $2..."
-    modprobe -r facetimehd
-    ;;
-  post/*)
-    echo "Waking up from $2..."
-    modprobe facetimehd
-    ;;
-esac
-```
+If the camera does not come back after resume, collect the kernel log before reloading the module. Follow the [suspend reporting instructions](https://github.com/patjak/facetimehd/wiki/Reporting-a-camera-problem#the-camera-fails-after-suspend) to report the problem.
 
-And make it executable: `sudo chmod a+x /usr/lib/systemd/system-sleep/99facetimehd`. On kernels before 5.12, add `modprobe -r bdc_pci` before `modprobe facetimehd`. A [systemd unit](https://gist.github.com/mauron85/f764c88d2dc47af157487a7a318dd35b) that unloads the modules listed in `/etc/suspend-modules.conf` does the same.
+To try to recover the camera, close all applications that use it and reload the module.
+
+```sh
+sudo modprobe -r facetimehd && sudo modprobe facetimehd
+```
 
 ## Make driver load correctly on startup
 
