@@ -7,6 +7,8 @@ See [Installation](https://github.com/patjak/facetimehd/wiki/Installation) for h
 ## Issues and discussion
 Questions and problem reports go to the [GitHub issues](https://github.com/patjak/facetimehd/issues). Please make sure your issue is not already answered and/or not covered in the "Known issues" section below.
 
+[Reporting a camera problem](https://github.com/patjak/facetimehd/wiki/Reporting-a-camera-problem) lists what to include in a report and the commands that collect it.
+
 ## Current Status
 The driver is now able to stream video. It can be accessed through the V4L2 API. It is still experimental so your mileage may vary.
 
