@@ -32,7 +32,7 @@ You should now have correct colors.
 
 ## MacBookPro14,1 and MacBookPro14,2
 
-The steps above are for the older Boot Camp package, and its four offsets do not apply to the newer one: run them against the newer `AppleCamera.sys` and all four files come out wrong. That newer package is the one for these two models, Apple product 041-89042, and it carries eleven set files, including the 1571 and 1575 the MacBookPro14,1 needs:
+The steps above are for the older Boot Camp package, and its four offsets do not apply to the newer one: run them against the newer `AppleCamera.sys` and all four files come out wrong. That newer package is the one for these two models, Apple product 041-89042, and it carries eleven set files, including `1571_01XX.dat` and `1575_01XX.dat`. The driver selects a set file based on the detected sensor.
 
 ```
 wget http://swcdn.apple.com/content/downloads/32/09/041-89042-A_XVZ2U8XKG2/06ub1qfep6wv3g8bb68smwt3ac25xyng83/BootCampESD.pkg
