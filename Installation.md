@@ -110,7 +110,7 @@ sudo modprobe facetimehd
 ```
 If you work in a root shell instead of using `sudo`, set `V` in that shell.
 
-To update to a newer driver revision, remove the installed one first, since `dkms.conf` keeps the same version. `dkms status facetimehd` shows the installed version (for example `facetimehd/0.7.0.1, ...`); use it here:
+To update to a newer driver revision, remove the installed one first, since `dkms.conf` keeps the same version. `sudo dkms status facetimehd` shows the installed version (for example `facetimehd/0.7.0.1, ...`); use it here:
 ```sh
 OLD=0.7.0.1    # the version dkms status shows
 sudo dkms remove -m facetimehd -v "$OLD" --all &&
